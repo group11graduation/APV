@@ -1,0 +1,678 @@
+﻿--- Database Check ---
+Collections: [
+  'classes',
+  'users',
+  'groups',
+  'projectassignments',
+  'students',
+  'teachers'
+]
+Counts: Users(52), Teachers(26), Students(25), Classes(9), Projects(7)
+
+--- Classes ---
+Code: CA221, Title: undefined
+Code: CA222, Title: undefined
+Code: CA223, Title: undefined
+Code: IT301, Title: undefined
+Code: BA101, Title: undefined
+Code: CS221, Title: undefined
+Code: DS221, Title: undefined
+Code: IT221, Title: undefined
+Code: SE221, Title: undefined
+
+--- Teachers ---
+Name: Mohamed Dahir Osman, Assigned: IT221,CS221,DS221
+Name: Prof. Mohamed Hassan, Assigned: 
+Name: Dr. Abdi Omar, Assigned: 
+Name: Mr. Hassan Farah, Assigned: 
+Name: Dr. Ali Mahmud, Assigned: 
+Name: Prof. Omar Jama, Assigned: 
+Name: Mr. Ibrahim Warsame, Assigned: 
+Name: Dr. Yusuf Osman, Assigned: 
+Name: Prof. Abdirahman Gelle, Assigned: 
+Name: Dr. Hussein Shirwa, Assigned: 
+Name: Mr. Mahad Egal, Assigned: 
+Name: Dr. Farah Awale, Assigned: 
+Name: Prof. Ismail Samatar, Assigned: 
+Name: Dr. Khalid Guled, Assigned: 
+Name: Mr. Salman Rage, Assigned: 
+Name: Dr. Fatima Abdi, Assigned: 
+Name: Prof. Asha Hassan, Assigned: 
+Name: Dr. Halima Ali, Assigned: 
+Name: Ms. Maryam Yusuf, Assigned: 
+Name: Dr. Fadumo Osman, Assigned: 
+Name: Prof. Nimo Jama, Assigned: 
+Name: Dr. Safiya Farah, Assigned: 
+Name: Ms. Kawsar Mahmud, Assigned: 
+Name: Dr. Hiba Warsame, Assigned: 
+Name: Prof. Zainab Omar, Assigned: 
+Name: Asmo Cigal, Assigned: 
+
+--- Students ---
+Name: Ahmed Abduqadir Abdulahi, ClassId: SE221, Email: undefined
+Name: Khalid Hassan, ClassId: CS221, Email: undefined
+Name: Bilal Omar, ClassId: CS221, Email: undefined
+Name: Hamza Farah, ClassId: DS221, Email: undefined
+Name: Hanad Dahir Osman, ClassId: IT221, Email: undefined
+Name: Anwar Jama, ClassId: DS221, Email: undefined
+Name: Zakaria Warsame, ClassId: IT221, Email: undefined
+Name: Ilyas Osman, ClassId: SE221, Email: undefined
+Name: Yahye Gelle, ClassId: CS221, Email: undefined
+Name: Mustafa Shirwa, ClassId: IT221, Email: undefined
+Name: Abdullahi Egal, ClassId: IT221, Email: undefined
+Name: Suleiman Awale, ClassId: CS221, Email: undefined
+Name: Yasin Samatar, ClassId: CS221, Email: undefined
+Name: Idris Guled, ClassId: DS221, Email: undefined
+Name: Amin Rage, ClassId: IT221, Email: undefined
+Name: Hiba Abdi, ClassId: SE221, Email: undefined
+Name: Muna Hassan, ClassId: CS221, Email: undefined
+Name: Nimo Ali, ClassId: CS221, Email: undefined
+Name: Safiya Yusuf, ClassId: DS221, Email: undefined
+Name: Kawsar Osman, ClassId: SE221, Email: undefined
+Name: Fatima Jama, ClassId: CS221, Email: undefined
+Name: Asha Farah, ClassId: SE221, Email: undefined
+Name: Halima Mahmud, ClassId: DS221, Email: undefined
+Name: Maryam Warsame, ClassId: SE221, Email: undefined
+Name: Fadumo Omar, ClassId: SE221, Email: undefined
+
+--- Users ---
+Name: undefined, Email: admin@system.com, Role: admin
+Name: undefined, Email: ahmed.ali@university.edu, Role: teacher
+Name: undefined, Email: mohamed.hassan@university.edu, Role: teacher
+Name: undefined, Email: abdi.omar@university.edu, Role: teacher
+Name: undefined, Email: hassan.farah@university.edu, Role: teacher
+Name: undefined, Email: ali.mahmud@university.edu, Role: teacher
+Name: undefined, Email: omar.jama@university.edu, Role: teacher
+Name: undefined, Email: ibrahim.warsame@university.edu, Role: teacher
+Name: undefined, Email: yusuf.osman@university.edu, Role: teacher
+Name: undefined, Email: abdirahman.gelle@university.edu, Role: teacher
+Name: undefined, Email: hussein.shirwa@university.edu, Role: teacher
+Name: undefined, Email: mahad.egal@university.edu, Role: teacher
+Name: undefined, Email: farah.awale@university.edu, Role: teacher
+Name: undefined, Email: ismail.samatar@university.edu, Role: teacher
+Name: undefined, Email: khalid.guled@university.edu, Role: teacher
+Name: undefined, Email: salman.rage@university.edu, Role: teacher
+Name: undefined, Email: fatima.abdi@university.edu, Role: teacher
+Name: undefined, Email: asha.hassan@university.edu, Role: teacher
+Name: undefined, Email: halima.ali@university.edu, Role: teacher
+Name: undefined, Email: maryam.yusuf@university.edu, Role: teacher
+Name: undefined, Email: fadumo.osman@university.edu, Role: teacher
+Name: undefined, Email: nimo.jama@university.edu, Role: teacher
+Name: undefined, Email: safiya.farah@university.edu, Role: teacher
+Name: undefined, Email: kawsar.mahmud@university.edu, Role: teacher
+Name: undefined, Email: hiba.warsame@university.edu, Role: teacher
+Name: undefined, Email: zainab.omar@university.edu, Role: teacher
+Name: undefined, Email: abdirahman.ali@student.university.edu, Role: student
+Name: undefined, Email: khalid.hassan@student.university.edu, Role: student
+Name: undefined, Email: bilal.omar@student.university.edu, Role: student
+Name: undefined, Email: hamza.farah@student.university.edu, Role: student
+Name: undefined, Email: yusuf.mahmud@student.university.edu, Role: student
+Name: undefined, Email: anwar.jama@student.university.edu, Role: student
+Name: undefined, Email: zakaria.warsame@student.university.edu, Role: student
+Name: undefined, Email: ilyas.osman@student.university.edu, Role: student
+Name: undefined, Email: yahye.gelle@student.university.edu, Role: student
+Name: undefined, Email: mustafa.shirwa@student.university.edu, Role: student
+Name: undefined, Email: abdullahi.egal@student.university.edu, Role: student
+Name: undefined, Email: suleiman.awale@student.university.edu, Role: student
+Name: undefined, Email: yasin.samatar@student.university.edu, Role: student
+Name: undefined, Email: idris.guled@student.university.edu, Role: student
+Name: undefined, Email: amin.rage@student.university.edu, Role: student
+Name: undefined, Email: hiba.abdi@student.university.edu, Role: student
+Name: undefined, Email: muna.hassan@student.university.edu, Role: student
+Name: undefined, Email: nimo.ali@student.university.edu, Role: student
+Name: undefined, Email: safiya.yusuf@student.university.edu, Role: student
+Name: undefined, Email: kawsar.osman@student.university.edu, Role: student
+Name: undefined, Email: fatima.jama@student.university.edu, Role: student
+Name: undefined, Email: asha.farah@student.university.edu, Role: student
+Name: undefined, Email: halima.mahmud@student.university.edu, Role: student
+Name: undefined, Email: maryam.warsame@student.university.edu, Role: student
+Name: undefined, Email: fadumo.omar@student.university.edu, Role: student
+Name: undefined, Email: mohameddahirosman26@gmail.com, Role: teacher
+
+--- "groups" Collection Data ---
+[
+  {
+    "_id": "69aebb67ff34649cfc1816a4",
+    "classCode": "CS221",
+    "groupNumber": 1,
+    "title": "New Group Project",
+    "members": [
+      "69ad971b76c2b52d4ceb98cd",
+      "69ad971d76c2b52d4ceb98f1"
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:21:59.995Z",
+    "updatedAt": "2026-03-09T12:21:59.995Z"
+  },
+  {
+    "_id": "69aebb67ff34649cfc1816a5",
+    "classCode": "CS221",
+    "groupNumber": 2,
+    "title": "New Group Project",
+    "members": [
+      "69ad971f76c2b52d4ceb9905",
+      "69ad971a76c2b52d4ceb98c9"
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:22:00.000Z",
+    "updatedAt": "2026-03-09T12:22:00.000Z"
+  },
+  {
+    "_id": "69aebb67ff34649cfc1816a6",
+    "classCode": "CS221",
+    "groupNumber": 3,
+    "title": "New Group Project",
+    "members": [
+      "69ad971e76c2b52d4ceb98f5",
+      "69ad972076c2b52d4ceb9915"
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:22:00.000Z",
+    "updatedAt": "2026-03-09T12:22:00.000Z"
+  },
+  {
+    "_id": "69aebb67ff34649cfc1816a7",
+    "classCode": "CS221",
+    "groupNumber": 4,
+    "title": "New Group Project",
+    "members": [
+      "69ad971d76c2b52d4ceb98e5",
+      "69ad971f76c2b52d4ceb9909"
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:22:00.000Z",
+    "updatedAt": "2026-03-09T12:22:00.000Z"
+  },
+  {
+    "_id": "69aec15132bfd3bb57410b7c",
+    "classCode": "IT221",
+    "groupNumber": 1,
+    "title": "New Group Project",
+    "members": [
+      "69ad971e76c2b52d4ceb98fd",
+      "69ad971b76c2b52d4ceb98d5"
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:47:13.179Z",
+    "updatedAt": "2026-03-09T12:47:13.179Z"
+  },
+  {
+    "_id": "69aec15132bfd3bb57410b7d",
+    "classCode": "IT221",
+    "groupNumber": 2,
+    "title": "New Group Project",
+    "members": [
+      "69ad971d76c2b52d4ceb98ed",
+      "69ad971c76c2b52d4ceb98dd"
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:47:13.181Z",
+    "updatedAt": "2026-03-09T12:47:13.181Z"
+  },
+  {
+    "_id": "69aec15132bfd3bb57410b7e",
+    "classCode": "IT221",
+    "groupNumber": 3,
+    "title": "New Group Project",
+    "members": [
+      "69ad971d76c2b52d4ceb98e9"
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:47:13.182Z",
+    "updatedAt": "2026-03-09T12:47:13.182Z"
+  }
+]
+
+--- Project Assignments ---
+[
+  {
+    "_id": "69aebb67ff34649cfc1816a4",
+    "classCode": "CS221",
+    "groupNumber": 1,
+    "title": "New Group Project",
+    "members": [
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971b76c2b52d4ceb98cd",
+        "userId": "69ad971b76c2b52d4ceb98cb",
+        "studentId": "ST-2026-9763",
+        "name": "Bilal Omar",
+        "photo": "https://ui-avatars.com/api/?name=Bilal%20Omar&background=random&color=fff",
+        "classId": "CS221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:51.127Z",
+        "createdAt": "2026-03-08T15:34:51.128Z",
+        "updatedAt": "2026-03-08T15:34:51.128Z",
+        "__v": 0
+      },
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971d76c2b52d4ceb98f1",
+        "userId": "69ad971d76c2b52d4ceb98ef",
+        "studentId": "ST-2026-5318",
+        "name": "Suleiman Awale",
+        "photo": "https://ui-avatars.com/api/?name=Suleiman%20Awale&background=random&color=fff",
+        "classId": "CS221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:53.996Z",
+        "createdAt": "2026-03-08T15:34:53.996Z",
+        "updatedAt": "2026-03-08T15:34:53.996Z",
+        "__v": 0
+      }
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:21:59.995Z",
+    "updatedAt": "2026-03-09T12:21:59.995Z"
+  },
+  {
+    "_id": "69aebb67ff34649cfc1816a5",
+    "classCode": "CS221",
+    "groupNumber": 2,
+    "title": "New Group Project",
+    "members": [
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971f76c2b52d4ceb9905",
+        "userId": "69ad971f76c2b52d4ceb9903",
+        "studentId": "ST-2026-5976",
+        "name": "Muna Hassan",
+        "photo": "https://ui-avatars.com/api/?name=Muna%20Hassan&background=random&color=fff",
+        "classId": "CS221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:55.547Z",
+        "createdAt": "2026-03-08T15:34:55.547Z",
+        "updatedAt": "2026-03-08T15:34:55.547Z",
+        "__v": 0
+      },
+      {
+        "personalInfo": {
+          "phone": "",
+          "dob": null,
+          "gender": "Unknown"
+        },
+        "parentDetails": {
+          "fatherName": "",
+          "fatherContact": "",
+          "motherName": "",
+          "motherContact": ""
+        },
+        "educationalBackground": {
+          "highSchoolName": "",
+          "graduationYear": "",
+          "certificateUrl": ""
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time",
+          "entryDate": null
+        },
+        "_id": "69ad971a76c2b52d4ceb98c9",
+        "userId": "69ad971a76c2b52d4ceb98c7",
+        "studentId": "ST-2026-1422",
+        "name": "Khalid Hassan",
+        "photo": "http://localhost:5000/uploads/image-1773053485903.jpg",
+        "classId": "CS221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:50.814Z",
+        "createdAt": "2026-03-08T15:34:50.815Z",
+        "updatedAt": "2026-03-09T10:51:27.658Z",
+        "__v": 0
+      }
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:22:00.000Z",
+    "updatedAt": "2026-03-09T12:22:00.000Z"
+  },
+  {
+    "_id": "69aebb67ff34649cfc1816a6",
+    "classCode": "CS221",
+    "groupNumber": 3,
+    "title": "New Group Project",
+    "members": [
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971e76c2b52d4ceb98f5",
+        "userId": "69ad971e76c2b52d4ceb98f3",
+        "studentId": "ST-2026-4056",
+        "name": "Yasin Samatar",
+        "photo": "https://ui-avatars.com/api/?name=Yasin%20Samatar&background=random&color=fff",
+        "classId": "CS221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:54.307Z",
+        "createdAt": "2026-03-08T15:34:54.308Z",
+        "updatedAt": "2026-03-08T15:34:54.308Z",
+        "__v": 0
+      },
+      {
+        "personalInfo": {
+          "phone": "+252 610000000",
+          "dob": null,
+          "gender": "Male"
+        },
+        "parentDetails": {
+          "fatherName": "",
+          "fatherContact": "",
+          "motherName": "",
+          "motherContact": ""
+        },
+        "educationalBackground": {
+          "highSchoolName": "",
+          "graduationYear": "",
+          "certificateUrl": ""
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time",
+          "entryDate": null
+        },
+        "_id": "69ad972076c2b52d4ceb9915",
+        "userId": "69ad972076c2b52d4ceb9913",
+        "studentId": "ST-2026-9548",
+        "name": "Fatima Jama",
+        "photo": "https://ui-avatars.com/api/?name=Fatima%20Jama&background=random&color=fff",
+        "classId": "CS221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:56.775Z",
+        "createdAt": "2026-03-08T15:34:56.776Z",
+        "updatedAt": "2026-03-09T11:37:26.539Z",
+        "__v": 0
+      }
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:22:00.000Z",
+    "updatedAt": "2026-03-09T12:22:00.000Z"
+  },
+  {
+    "_id": "69aebb67ff34649cfc1816a7",
+    "classCode": "CS221",
+    "groupNumber": 4,
+    "title": "New Group Project",
+    "members": [
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971d76c2b52d4ceb98e5",
+        "userId": "69ad971c76c2b52d4ceb98e3",
+        "studentId": "ST-2026-6889",
+        "name": "Yahye Gelle",
+        "photo": "https://ui-avatars.com/api/?name=Yahye%20Gelle&background=random&color=fff",
+        "classId": "CS221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:53.052Z",
+        "createdAt": "2026-03-08T15:34:53.052Z",
+        "updatedAt": "2026-03-08T15:34:53.052Z",
+        "__v": 0
+      },
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971f76c2b52d4ceb9909",
+        "userId": "69ad971f76c2b52d4ceb9907",
+        "studentId": "ST-2026-4214",
+        "name": "Nimo Ali",
+        "photo": "https://ui-avatars.com/api/?name=Nimo%20Ali&background=random&color=fff",
+        "classId": "CS221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:55.850Z",
+        "createdAt": "2026-03-08T15:34:55.851Z",
+        "updatedAt": "2026-03-08T15:34:55.851Z",
+        "__v": 0
+      }
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:22:00.000Z",
+    "updatedAt": "2026-03-09T12:22:00.000Z"
+  },
+  {
+    "_id": "69aec15132bfd3bb57410b7c",
+    "classCode": "IT221",
+    "groupNumber": 1,
+    "title": "New Group Project",
+    "members": [
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971e76c2b52d4ceb98fd",
+        "userId": "69ad971e76c2b52d4ceb98fb",
+        "studentId": "ST-2026-4679",
+        "name": "Amin Rage",
+        "photo": "https://ui-avatars.com/api/?name=Amin%20Rage&background=random&color=fff",
+        "classId": "IT221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:54.930Z",
+        "createdAt": "2026-03-08T15:34:54.930Z",
+        "updatedAt": "2026-03-08T15:34:54.930Z",
+        "__v": 0
+      },
+      {
+        "personalInfo": {
+          "phone": "",
+          "dob": null,
+          "gender": "Unknown"
+        },
+        "parentDetails": {
+          "fatherName": "",
+          "fatherContact": "",
+          "motherName": "",
+          "motherContact": ""
+        },
+        "educationalBackground": {
+          "highSchoolName": "",
+          "graduationYear": "",
+          "certificateUrl": ""
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time",
+          "entryDate": null
+        },
+        "_id": "69ad971b76c2b52d4ceb98d5",
+        "userId": "69ad971b76c2b52d4ceb98d3",
+        "studentId": "ST-2026-1656",
+        "name": "Hanad Dahir Osman",
+        "photo": "http://localhost:5000/uploads/image-1773053574530.jpg",
+        "classId": "IT221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:51.812Z",
+        "createdAt": "2026-03-08T15:34:51.813Z",
+        "updatedAt": "2026-03-09T10:53:28.968Z",
+        "__v": 0
+      }
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:47:13.179Z",
+    "updatedAt": "2026-03-09T12:47:13.179Z"
+  },
+  {
+    "_id": "69aec15132bfd3bb57410b7d",
+    "classCode": "IT221",
+    "groupNumber": 2,
+    "title": "New Group Project",
+    "members": [
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971d76c2b52d4ceb98ed",
+        "userId": "69ad971d76c2b52d4ceb98eb",
+        "studentId": "ST-2026-3160",
+        "name": "Abdullahi Egal",
+        "photo": "https://ui-avatars.com/api/?name=Abdullahi%20Egal&background=random&color=fff",
+        "classId": "IT221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:53.687Z",
+        "createdAt": "2026-03-08T15:34:53.688Z",
+        "updatedAt": "2026-03-08T15:34:53.688Z",
+        "__v": 0
+      },
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971c76c2b52d4ceb98dd",
+        "userId": "69ad971c76c2b52d4ceb98db",
+        "studentId": "ST-2026-4129",
+        "name": "Zakaria Warsame",
+        "photo": "https://ui-avatars.com/api/?name=Zakaria%20Warsame&background=random&color=fff",
+        "classId": "IT221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:52.433Z",
+        "createdAt": "2026-03-08T15:34:52.434Z",
+        "updatedAt": "2026-03-08T15:34:52.434Z",
+        "__v": 0
+      }
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:47:13.181Z",
+    "updatedAt": "2026-03-09T12:47:13.181Z"
+  },
+  {
+    "_id": "69aec15132bfd3bb57410b7e",
+    "classCode": "IT221",
+    "groupNumber": 3,
+    "title": "New Group Project",
+    "members": [
+      {
+        "personalInfo": {
+          "gender": "Unknown"
+        },
+        "academicInfo": {
+          "faculty": "Computer Science",
+          "campus": "Mogadishu Campus",
+          "studyMode": "Full-time"
+        },
+        "_id": "69ad971d76c2b52d4ceb98e9",
+        "userId": "69ad971d76c2b52d4ceb98e7",
+        "studentId": "ST-2026-8284",
+        "name": "Mustafa Shirwa",
+        "photo": "https://ui-avatars.com/api/?name=Mustafa%20Shirwa&background=random&color=fff",
+        "classId": "IT221",
+        "passcode": "123456",
+        "status": "Active",
+        "enrollmentDate": "2026-03-08T15:34:53.369Z",
+        "createdAt": "2026-03-08T15:34:53.369Z",
+        "updatedAt": "2026-03-08T15:34:53.369Z",
+        "__v": 0
+      }
+    ],
+    "status": "DRAFT",
+    "similarity": 0,
+    "similarityLevel": "Low",
+    "__v": 0,
+    "createdAt": "2026-03-09T12:47:13.182Z",
+    "updatedAt": "2026-03-09T12:47:13.182Z"
+  }
+]
+
+--- Searching for "Aaron" ---
+No "Aaron" found in names.
