@@ -57,7 +57,7 @@ const AdminAddClass = () => {
                                 <input
                                     type="text"
                                     placeholder="e.g. Introduction to Artificial Intelligence"
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-medium text-slate-700 outline-none"
+                                    className="w-full bg-white border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-bold text-black outline-none"
                                 />
                             </div>
 
@@ -67,12 +67,12 @@ const AdminAddClass = () => {
                                     <input
                                         type="text"
                                         placeholder="e.g. CS440"
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-medium text-slate-700 outline-none"
+                                        className="w-full bg-white border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-bold text-black outline-none"
                                     />
                                 </div>
                                 <div>
                                     <label className="block text-[14px] font-bold text-[#0F172A] mb-2.5">Academic Category</label>
-                                    <select className="w-full bg-slate-50 border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-medium text-slate-700 outline-none appearance-none cursor-pointer">
+                                    <select className="w-full bg-white border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-bold text-black outline-none appearance-none cursor-pointer">
                                         <option value="ACADEMIC">Academic</option>
                                         <option value="LAB BASED">Lab Based</option>
                                         <option value="THEORY">Theory</option>
@@ -91,7 +91,7 @@ const AdminAddClass = () => {
                         <div className="space-y-6">
                             <div>
                                 <label className="block text-[14px] font-bold text-[#0F172A] mb-2.5">Department / Faculty</label>
-                                <select className="w-full bg-slate-50 border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-medium text-slate-700 outline-none appearance-none cursor-pointer">
+                                <select className="w-full bg-white border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-bold text-black outline-none appearance-none cursor-pointer">
                                     <option value="">Select Department</option>
                                     <option value="computing">Faculty of Computing</option>
                                     <option value="engineering">Faculty of Engineering</option>
@@ -102,7 +102,7 @@ const AdminAddClass = () => {
 
                             <div>
                                 <label className="block text-[14px] font-bold text-[#0F172A] mb-2.5">Primary Lecturer</label>
-                                <select className="w-full bg-slate-50 border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-medium text-slate-700 outline-none appearance-none cursor-pointer">
+                                <select className="w-full bg-white border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-bold text-black outline-none appearance-none cursor-pointer">
                                     <option value="">Select Lecturer</option>
                                     <option value="TR-8821">Abdi Mansur (TR-8821)</option>
                                     <option value="TR-4432">Filsan Duale (TR-4432)</option>
@@ -126,7 +126,7 @@ const AdminAddClass = () => {
                                 <input
                                     type="text"
                                     placeholder="e.g. Year 3, Semester 1"
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-medium text-slate-700 outline-none"
+                                    className="w-full bg-white border border-slate-200 rounded-[14px] py-4 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-bold text-black outline-none"
                                 />
                             </div>
 

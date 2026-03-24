@@ -12,6 +12,7 @@ import AdminClasses from '../../features/admin/pages/AdminClasses';
 import AdminClassDetail from '../../features/admin/pages/AdminClassDetail';
 import AdminAddClass from '../../features/admin/pages/AdminAddClass';
 import AdminAdmins from '../../features/admin/pages/AdminAdmins';
+import AdminSubjects from '../../features/admin/pages/AdminSubjects';
 
 const AdminRoutes = () => {
     return (
@@ -35,6 +36,8 @@ const AdminRoutes = () => {
                     <Route path=":id" element={<AdminClassDetail />} />
                     <Route path="new" element={<AdminAddClass />} />
                 </Route>
+
+                <Route path="subjects" element={<AdminSubjects />} />
             </Route>
         </Routes>
     );

@@ -4,7 +4,7 @@ import {
     ArrowLeft, MapPin, Mail, MessageSquare, Edit2,
     User, Phone, Building2, BarChart2, CheckCircle2,
     Clock, RefreshCw, BookOpen, Users, ArrowRight,
-    Eye, EyeOff, Shield, Loader2, GraduationCap, Edit3
+    Eye, EyeOff, Shield, Loader2, GraduationCap, Edit3, ShieldCheck
 } from 'lucide-react';
 import adminTeacherService from '../../../services/adminTeacherService';
 import adminClassService from '../../../services/adminClassService';
@@ -21,6 +21,7 @@ const AdminTeacherProfile = () => {
     const [allClasses, setAllClasses] = useState([]);
     const [loadingAssignments, setLoadingAssignments] = useState(false);
     const [selectedClasses, setSelectedClasses] = useState([]);
+    const [isPromoting, setIsPromoting] = useState(false);
 
     useEffect(() => {
         const fetchTeacher = async () => {
@@ -81,6 +82,28 @@ const AdminTeacherProfile = () => {
             alert("Failed to save assignments.");
         } finally {
             setLoadingAssignments(false);
+        }
+    };
+
+    const handleToggleAdmin = async () => {
+        if (!window.confirm(`Are you sure you want to ${teacher.userId?.roles?.includes('admin') ? 'revoke' : 'grant'} administrative privileges for this teacher?`)) return;
+
+        setIsPromoting(true);
+        try {
+            const res = await adminTeacherService.toggleAdmin(id);
+            if (res.success) {
+                // Refresh teacher data
+                const response = await adminTeacherService.getTeacher(id);
+                if (response.success) {
+                    setTeacher(response.data);
+                }
+                alert(res.message);
+            }
+        } catch (error) {
+            console.error("Failed to toggle admin status:", error);
+            alert("Failed to update administrative status.");
+        } finally {
+            setIsPromoting(false);
         }
     };
 
@@ -248,6 +271,17 @@ const AdminTeacherProfile = () => {
                             <div className="flex gap-3">
                                 <button className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 py-2.5 rounded-xl font-bold text-[13px] hover:bg-slate-50 dark:hover:bg-slate-700 transition-all shadow-sm">
                                     Copy Code
+                                </button>
+                                <button
+                                    onClick={handleToggleAdmin}
+                                    disabled={isPromoting}
+                                    className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold text-[13px] transition-all shadow-sm border ${teacher.userId?.roles?.includes('admin')
+                                        ? 'bg-amber-50 border-amber-200 text-amber-600 hover:bg-amber-100'
+                                        : 'bg-blue-50 border-blue-200 text-[#1D68E3] hover:bg-blue-100'
+                                        }`}
+                                >
+                                    {isPromoting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
+                                    {teacher.userId?.roles?.includes('admin') ? 'Revoke Admin' : 'Grant Admin'}
                                 </button>
                             </div>
                         </div>

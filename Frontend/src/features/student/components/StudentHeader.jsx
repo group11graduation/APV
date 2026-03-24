@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
     Rocket,
     LayoutDashboard,
@@ -17,11 +17,11 @@ const StudentHeader = () => {
     const navigate = useNavigate();
 
     const navItems = [
-        { icon: LayoutDashboard, label: 'Dashboard', path: '/student' },
-        { icon: BookOpen, label: 'My Classes', path: '/student/classes' },
-        { icon: Rocket, label: 'My Projects', path: '/student/projects' },
-        { icon: Users, label: 'Group Chat', path: '/student/chat' },
-        { icon: FileText, label: 'Submissions', path: '/student/submissions' },
+        { label: 'HOME', path: '/' },
+        { label: 'GALLERY', path: '/gallery' },
+        { label: 'MY PROJECTS', path: '/student', end: true },
+        { label: 'ASSIGNMENTS', path: '/assignments' },
+        { label: 'ABOUT', path: '/about' },
     ];
 
     const handleLogout = () => {
@@ -30,76 +30,81 @@ const StudentHeader = () => {
     };
 
     return (
-        <header className="bg-white border-b border-slate-100 sticky top-0 z-40">
-            <div className="max-w-[1600px] mx-auto px-8 h-20 flex items-center justify-between">
+        <header className="bg-white border-b border-slate-100 sticky top-0 z-50">
+            <div className="max-w-[1600px] mx-auto px-8 h-24 flex items-center justify-between">
                 {/* Logo */}
-                <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-[#1D68E3] rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+                <Link to="/" className="flex items-center gap-3 min-w-[200px]">
+                    <div className="w-10 h-10 bg-[#1D68E3] rounded-xl flex items-center justify-center shadow-lg shadow-blue-100">
                         <Rocket className="text-white h-6 w-6" />
                     </div>
                     <span className="text-[22px] font-black text-[#0F172A] tracking-tighter hidden sm:block">
-                        DriveX <span className="text-[#1D68E3]">Student</span>
+                        ProjectVerify
                     </span>
-                </div>
+                </Link>
 
-                {/* Navigation Links */}
-                <nav className="hidden lg:flex items-center gap-2">
+                {/* Centered Navigation */}
+                <nav className="hidden lg:flex items-center gap-12 h-full">
                     {navItems.map((item, i) => (
                         <NavLink
                             key={i}
                             to={item.path}
-                            end={item.path === '/student'}
+                            end={item.end || item.path === '/'}
                             className={({ isActive }) => `
-                                flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-[14px] transition-all
+                                relative h-full flex items-center text-[13px] font-black tracking-[0.1em] transition-all
                                 ${isActive
-                                    ? 'bg-blue-50 text-[#1D68E3]'
-                                    : 'text-slate-500 hover:bg-slate-50 hover:text-[#1D68E3]'}
+                                    ? 'text-[#1D68E3]'
+                                    : 'text-slate-400 hover:text-slate-600'}
                             `}
                         >
-                            <item.icon className="h-4 w-4" />
-                            {item.label}
+                            {({ isActive }) => (
+                                <>
+                                    <span>{item.label}</span>
+                                    {isActive && (
+                                        <div className="absolute -bottom-1 left-0 right-0 h-[3px] bg-[#1D68E3] rounded-full scale-x-110"></div>
+                                    )}
+                                </>
+                            )}
                         </NavLink>
                     ))}
                 </nav>
 
                 {/* Profile and Actions */}
-                <div className="flex items-center gap-6">
-                    <button className="relative p-2 text-slate-400 hover:text-[#1D68E3] transition-colors">
-                        <Bell className="h-5 w-5" />
-                        <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
-                    </button>
-
-                    <div className="flex items-center gap-4 pl-6 border-l border-slate-100">
-                        {user ? (
-                            <>
-                                <div className="text-right hidden md:block">
-                                    <h3 className="text-[14px] font-black text-[#0F172A] leading-none mb-1">{user.name}</h3>
-                                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{user.studentId || 'ID Pending'}</p>
-                                </div>
-                                <div className="relative group">
-                                    <img
-                                        src={user.photo || 'https://via.placeholder.com/150'}
-                                        alt="Profile"
-                                        className="w-10 h-10 rounded-xl object-cover border-2 border-white shadow-sm cursor-pointer"
-                                    />
-                                </div>
-                                <button 
-                                    onClick={handleLogout}
-                                    className="p-2 text-red-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all"
-                                    title="Log Out"
-                                >
-                                    <LogOut className="h-5 w-5" />
-                                </button>
-                            </>
-                        ) : (
-                            <button 
-                                onClick={() => navigate('/login')}
-                                className="bg-[#1D68E3] text-white px-6 py-2 rounded-xl font-bold text-sm hover:shadow-lg hover:shadow-blue-200 transition-all active:scale-95"
+                <div className="flex items-center gap-3 min-w-[200px] justify-end">
+                    {user ? (
+                        <div className="flex items-center gap-3">
+                            <Link 
+                                to="/student/profile"
+                                className="w-11 h-11 rounded-full overflow-hidden border-2 border-white shadow-sm hover:shadow-lg hover:border-blue-200 transition-all active:scale-95 group relative"
+                                title="My Profile"
                             >
-                                Log In
+                                <img 
+                                    src={user.photo || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e"} 
+                                    alt="Profile" 
+                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                />
+                                <div className="absolute inset-0 bg-blue-500/0 group-hover:bg-blue-500/10 transition-colors"></div>
+                            </Link>
+                            
+                            <button 
+                                onClick={handleLogout}
+                                className="group w-11 h-11 flex items-center justify-center rounded-2xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 border border-slate-100 hover:border-rose-100 transition-all active:scale-90 shadow-sm hover:shadow-md"
+                                title="Logout"
+                            >
+                                <div className="relative">
+                                    <LogOut className="h-5 w-5 transition-transform group-hover:rotate-12" />
+                                    <div className="absolute -top-1 -right-1 w-2 h-2 bg-rose-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                </div>
                             </button>
-                        )}
-                    </div>
+                        </div>
+                    ) : (
+                        <button 
+                            onClick={() => navigate('/login')}
+                            className="bg-[#1D68E3] text-white px-8 py-2.5 rounded-xl font-bold text-sm hover:shadow-lg hover:shadow-blue-200 transition-all active:scale-95 flex items-center gap-2"
+                        >
+                            <Rocket className="h-4 w-4" />
+                            <span>LOGIN</span>
+                        </button>
+                    )}
                 </div>
             </div>
         </header>

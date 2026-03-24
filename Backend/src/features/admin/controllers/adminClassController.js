@@ -123,8 +123,10 @@ export const getClass = async (req, res) => {
         // Search the Students table for anyone whose classId matches this class
         const enrolledStudents = await Student.find({ classId: classObj.code }).lean();
 
-        // Temporary mock for teachers assigned to this class
-        const assignedTeachers = await Teacher.find().limit(classObj.totalTeachers).lean();
+        // Find all teachers who have this class in their assignedClasses array
+        const assignedTeachers = await Teacher.find({ assignedClasses: classObj.code })
+            .populate('userId', 'email role systemId')
+            .lean();
 
         res.status(200).json({
             success: true,

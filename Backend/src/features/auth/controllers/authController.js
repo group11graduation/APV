@@ -71,6 +71,7 @@ export const login = async (req, res) => {
                 systemId: user.systemId,
                 email: user.email,
                 role: user.role,
+                roles: user.roles || [user.role],
                 ...profile
             }
         });
@@ -89,6 +90,9 @@ export const login = async (req, res) => {
 export const getMe = async (req, res) => {
     try {
         const user = await User.findById(req.user.id).lean();
+        
+        // Ensure roles is always an array
+        user.roles = user.roles || [user.role];
 
         // If teacher, get profile data
         if (user.role === 'teacher') {
@@ -143,7 +147,7 @@ export const verifyDb = async (req, res) => {
 export const getUsers = async (req, res) => {
     try {
         const { role } = req.query;
-        const query = role ? { role } : {};
+        const query = role ? { $or: [{ role }, { roles: role }] } : {};
 
         const users = await User.find(query).select('-passcode');
 

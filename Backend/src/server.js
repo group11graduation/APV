@@ -8,7 +8,10 @@ import adminStudentRoutes from './features/admin/routes/adminStudentRoutes.js';
 import adminTeacherRoutes from './features/admin/routes/adminTeacherRoutes.js';
 import adminClassRoutes from './features/admin/routes/adminClassRoutes.js';
 import adminDashboardRoutes from './features/admin/routes/adminDashboardRoutes.js';
+import adminAdminRoutes from './features/admin/routes/adminAdminRoutes.js';
+import adminSubjectRoutes from './features/admin/routes/subjectRoutes.js';
 import teacherRoutes from './features/teacher/routes/teacherRoutes.js';
+import studentRoutes from './features/student/routes/studentRoutes.js';
 import uploadRoutes from './features/upload/routes/uploadRoutes.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -39,7 +42,10 @@ app.use('/api/admin/students', adminStudentRoutes);
 app.use('/api/admin/teachers', adminTeacherRoutes);
 app.use('/api/admin/classes', adminClassRoutes);
 app.use('/api/admin/dashboard', adminDashboardRoutes);
+app.use('/api/admin/admins', adminAdminRoutes);
+app.use('/api/admin/subjects', adminSubjectRoutes);
 app.use('/api/teacher', teacherRoutes);
+app.use('/api/student', studentRoutes);
 app.use('/api/upload', uploadRoutes);
 
 // Make the uploads folder accessible to the frontend

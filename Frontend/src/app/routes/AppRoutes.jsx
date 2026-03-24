@@ -10,6 +10,7 @@ import StudentGallery from '../../features/student/pages/StudentGallery';
 import StudentProjectDetail from '../../features/student/pages/StudentProjectDetail';
 import StudentAssignments from '../../features/student/pages/StudentAssignments';
 import StudentAssignmentDetail from '../../features/student/pages/StudentAssignmentDetail';
+import StudentProfile from '../../features/student/pages/StudentProfile';
 import { useAuth } from '../../context/authContext';
 import { Loader2 } from 'lucide-react';
 
@@ -33,7 +34,7 @@ const AppRoutes = () => {
             <Route path="/gallery/:id" element={<StudentProjectDetail />} />
             <Route path="/assignments" element={<StudentAssignments />} />
             <Route path="/assignments/:id" element={<StudentAssignmentDetail />} />
-            <Route path="/student/*" element={<StudentRoutes />} />
+            <Route path="/student/*" element={user?.role === 'student' ? <StudentRoutes /> : <Navigate to="/" replace />} />
             
             <Route
                 path="/login"
@@ -41,10 +42,10 @@ const AppRoutes = () => {
             />
 
             {/* Protected Routes */}
-            <Route path="/admin/*" element={user?.role === 'admin' ? <AdminRoutes /> : <Navigate to="/login" replace />} />
+            <Route path="/admin/*" element={(user?.roles || (user?.role ? [user.role] : [])).includes('admin') ? <AdminRoutes /> : <Navigate to="/" replace />} />
             <Route
                 path="/teacher/*"
-                element={user?.role === 'teacher' ? <DashboardLayout><TeacherRoutes /></DashboardLayout> : <Navigate to="/login" replace />}
+                element={(user?.roles || (user?.role ? [user.role] : [])).includes('teacher') ? <DashboardLayout><TeacherRoutes /></DashboardLayout> : <Navigate to="/" replace />}
             />
 
             <Route path="*" element={<div>404 - Not Found</div>} />

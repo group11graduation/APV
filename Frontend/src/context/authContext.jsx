@@ -44,7 +44,7 @@ export const AuthProvider = ({ children }) => {
                 setToken(token);
                 setUser(user);
                 axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-                return { success: true, role: user.role };
+                return { success: true, role: user.role, roles: user.roles || [user.role] };
             }
         } catch (err) {
             return {

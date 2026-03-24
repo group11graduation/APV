@@ -19,9 +19,13 @@ const assignmentSchema = new mongoose.Schema({
         required: true
     },
     title: { type: String, default: '' }, // optional label
+    subject: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Subject',
+        required: true
+    },
     assignmentFile: { type: String, required: true },   // stored path
     originalFileName: { type: String, required: true }, // display name
-    assignedClasses: [{ type: String }],                // class codes e.g. ['CA221']
     deadline: { type: Date, default: null },
     submissions: [submissionSchema]
 }, { timestamps: true });

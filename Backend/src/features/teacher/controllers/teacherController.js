@@ -399,3 +399,48 @@ export const getGroupDetails = async (req, res) => {
     }
 };
 
+// @desc    Get teacher's assigned subjects
+// @route   GET /api/teacher/subjects
+// @access  Private/Teacher
+export const getMySubjects = async (req, res) => {
+    try {
+        const userId = req.user.id;
+        const teacher = await Teacher.findOne({ userId });
+
+        if (!teacher) {
+            return res.status(404).json({ success: false, message: 'Teacher profile not found' });
+        }
+
+        // We imported Subject implicitly or we need to ensure it's imported at the top
+        // Wait, I will add the import at the top in another chunk.
+        // Find subjects where this teacher is in the allocations array
+        const { default: Subject } = await import('../../admin/models/Subject.js');
+        const subjects = await Subject.find({
+            'allocations.teacher': teacher._id
+        });
+
+        // Format the return data so the teacher sees the class specific subject
+        let formattedSubjects = [];
+        subjects.forEach(sub => {
+            const myAllocations = sub.allocations.filter(a => a.teacher.toString() === teacher._id.toString());
+            myAllocations.forEach(alloc => {
+                formattedSubjects.push({
+                    _id: sub._id,
+                    name: sub.name,
+                    code: sub.code,
+                    classId: alloc.classId
+                });
+            });
+        });
+
+        res.status(200).json({
+            success: true,
+            count: formattedSubjects.length,
+            data: formattedSubjects
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Server Error' });
+    }
+};
+

@@ -6,22 +6,10 @@ import {
     Users, Medal, FileText, Linkedin, Twitter, Github
 } from 'lucide-react';
 import { useAuth } from '../../../context/authContext';
+import StudentHeader from '../components/StudentHeader';
 
 const StudentAbout = () => {
-    const navigate = useNavigate();
     const { user } = useAuth();
-
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, []);
-
-    const handleAuthAction = () => {
-        if (user) {
-            navigate(`/${user.role}`);
-        } else {
-            navigate('/login');
-        }
-    };
 
     const team = [
         {
@@ -48,35 +36,8 @@ const StudentAbout = () => {
 
     return (
         <div className="min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden selection:bg-blue-100 selection:text-blue-900">
-            {/* Header */}
-            <header className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 border-b border-slate-100">
-                <div className="max-w-[1536px] mx-auto px-6 h-20 flex items-center justify-between">
-                    <Link to="/" className="flex items-center gap-2">
-                        <div className="w-10 h-10 bg-[#1D68E3] rounded-xl flex items-center justify-center">
-                            <ShieldCheck className="text-white h-6 w-6" />
-                        </div>
-                        <span className="text-2xl font-black tracking-tighter text-slate-900">ProjectVerify</span>
-                    </Link>
-                    
-                    <nav className="hidden md:flex items-center gap-10">
-                    <Link to="/" className="text-[13px] font-bold text-slate-400 hover:text-slate-800 transition-colors uppercase tracking-widest">Home</Link>
-                    <Link to="/gallery" className="text-[13px] font-bold text-slate-400 hover:text-slate-800 transition-colors uppercase tracking-widest">Gallery</Link>
-                    <Link to="/student" className="text-[13px] font-bold text-slate-400 hover:text-slate-800 transition-colors uppercase tracking-widest">My Projects</Link>
-                    <Link to="/assignments" className="text-[13px] font-bold text-slate-400 hover:text-slate-800 transition-colors uppercase tracking-widest">Assignments</Link>
-                    <div className="relative">
-                        <Link to="/about" className="text-[13px] font-black text-[#1D68E3] uppercase tracking-widest">About</Link>
-                        <div className="absolute -bottom-7 left-0 right-0 h-[3px] bg-[#1D68E3]"></div>
-                    </div>
-                </nav>
-
-                    <button 
-                        onClick={handleAuthAction}
-                        className="bg-[#1D68E3] text-white px-8 py-2.5 rounded-xl font-bold text-sm hover:shadow-lg hover:shadow-blue-200 transition-all active:scale-95"
-                    >
-                        {user ? 'Dashboard' : 'Login'}
-                    </button>
-                </div>
-            </header>
+            {/* Standardized Header */}
+            <StudentHeader />
 
             {/* Hero Section */}
             <section className="pt-32 pb-20 px-6">

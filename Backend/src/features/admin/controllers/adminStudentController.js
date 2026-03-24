@@ -106,6 +106,7 @@ export const registerStudent = async (req, res) => {
 // @access  Private/Admin
 export const updateStudent = async (req, res) => {
     try {
+        const { email, ...updateData } = req.body;
         let student = await Student.findOne({ studentId: req.params.id });
 
         if (!student) {
@@ -115,16 +116,24 @@ export const updateStudent = async (req, res) => {
             });
         }
 
+        // 1. Update Student profile
         student = await Student.findOneAndUpdate({ studentId: req.params.id }, req.body, {
             new: true,
             runValidators: true
-        });
+        }).populate('userId', 'email role systemId');
+
+        // 2. Synchronize email with User account if updated
+        if (email && student.userId) {
+            // Using student.userId._id because it was populated above
+            await User.findByIdAndUpdate(student.userId._id, { email });
+        }
 
         res.status(200).json({
             success: true,
             data: student
         });
     } catch (error) {
+        console.error('Update Error:', error);
         res.status(500).json({
             success: false,
             message: 'Server Error'

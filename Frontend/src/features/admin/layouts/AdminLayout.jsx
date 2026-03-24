@@ -24,7 +24,7 @@ const AdminLayout = () => {
         return savedTheme === 'dark';
     });
     const [isCollapsed, setIsCollapsed] = React.useState(false);
-    const { logout } = useAuth();
+    const { user, logout } = useAuth();
 
     React.useEffect(() => {
         if (isDarkMode) {
@@ -49,7 +49,13 @@ const AdminLayout = () => {
             ]
         },
         { name: 'Classes', path: '/admin/classes', icon: BookOpen },
+        { name: 'Subjects', path: '/admin/subjects', icon: GraduationCap },
     ];
+
+    if ((user?.roles || []).includes('teacher')) {
+        // Teacher panel could use a different icon now, like UserCheck or Briefcase
+        navItems.push({ name: 'Teacher Panel', path: '/teacher', icon: Shield });
+    }
 
     return (
         <div className="flex bg-[#F1F5F9] dark:bg-[#0F172A] min-h-screen font-sans p-4 lg:p-6 gap-4 lg:gap-8 transition-colors duration-300">
@@ -152,12 +158,16 @@ const AdminLayout = () => {
                     {/* User Profile Info */}
                     {!isCollapsed && (
                         <div className="px-5 py-3 flex items-center gap-4 bg-slate-50/50 dark:bg-slate-900/50 rounded-[16px]">
-                            <div className="w-10 h-10 rounded-full bg-orange-200 border-2 border-white dark:border-slate-800 shadow-sm overflow-hidden flex flex-shrink-0 items-end justify-center">
-                                <div className="w-6 h-6 rounded-full bg-orange-300 translate-y-1.5"></div>
+                            <div className="w-10 h-10 rounded-full bg-slate-100 border-2 border-white dark:border-slate-800 shadow-sm overflow-hidden flex flex-shrink-0 items-center justify-center">
+                                <img 
+                                    src={user?.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.name || 'Admin')}&background=cbd5e1&color=0f172a`} 
+                                    alt="Avatar" 
+                                    className="w-full h-full object-cover"
+                                />
                             </div>
                             <div className="overflow-hidden">
-                                <h3 className="text-[13px] font-black text-[#0F172A] dark:text-white truncate">Ahmed Abduqadir</h3>
-                                <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 truncate uppercase tracking-widest">Administrator</p>
+                                <h3 className="text-[13px] font-black text-[#0F172A] dark:text-white truncate">{user?.name || 'Admin User'}</h3>
+                                <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 truncate uppercase tracking-widest">{user?.role || 'Administrator'}</p>
                             </div>
                         </div>
                     )}
@@ -185,12 +195,18 @@ const AdminLayout = () => {
 
                     {/* Logout Button */}
                     <button
-                        onClick={() => logout()}
+                        onClick={() => {
+                            logout();
+                            navigate('/');
+                        }}
                         title={isCollapsed ? "Logout" : ""}
-                        className={`flex items-center text-slate-500 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white font-bold transition-all relative group ${isCollapsed ? 'justify-center mx-auto w-10 h-10 rounded-full hover:bg-slate-50 dark:hover:bg-slate-700/50 bg-slate-50/50 dark:bg-slate-900/50 mt-4' : 'gap-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 w-full py-3.5 px-5 rounded-[16px] text-[14px]'}`}
+                        className={`flex items-center font-black transition-all relative group ${isCollapsed ? 'justify-center mx-auto w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-900/50 hover:bg-rose-50 dark:hover:bg-rose-900/20 text-slate-400 hover:text-rose-500 border border-slate-100 dark:border-slate-800 hover:border-rose-100 mt-4' : 'gap-4 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 w-full py-4 px-6 rounded-[20px] text-[14px]'}`}
                     >
-                        <LogOut className="h-5 w-5 text-slate-400 dark:text-slate-500 group-hover:text-slate-500 dark:group-hover:text-slate-400" />
-                        {!isCollapsed && "Logout"}
+                        <div className="relative">
+                            <LogOut className={`h-5 w-5 transition-transform group-hover:rotate-12 ${isCollapsed ? '' : ''}`} />
+                            <div className="absolute -top-1 -right-1 w-2 h-2 bg-rose-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        {!isCollapsed && "Logout Account"}
                     </button>
                 </div>
             </aside>

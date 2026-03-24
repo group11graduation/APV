@@ -58,9 +58,12 @@ const GroupDetailPage = () => {
         return <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B1120] text-slate-500 dark:text-slate-400 font-bold">Group not found</div>;
     }
 
+    const isPdf = group.originalFileName?.toLowerCase().endsWith('.pdf');
+    const docUrl = group.documentUrl ? `http://localhost:5000${group.documentUrl}` : null;
+
     const DocumentationView = () => (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            {/* Content Left: PDF Viewer */}
+            {/* Content Left: Document Viewer */}
             <div className="lg:col-span-8 space-y-8">
                 <div className="bg-white dark:bg-[#0F172A] rounded-[40px] shadow-2xl border border-slate-100 dark:border-white/5 overflow-hidden min-h-[800px] flex flex-col">
                     <div className="p-6 border-b border-slate-100 dark:border-white/5 flex justify-between items-center bg-slate-50 dark:bg-white/5">
@@ -68,34 +71,75 @@ const GroupDetailPage = () => {
                             <div className="p-2 bg-rose-500/10 rounded-lg">
                                 <FileText className="h-5 w-5 text-rose-500" />
                             </div>
-                            <span className="font-black text-slate-700 dark:text-slate-300 text-sm">Final_Report_Group{group.assignmentNumber}.pdf</span>
+                            <span className="font-black text-slate-700 dark:text-slate-300 text-sm">
+                                {group.originalFileName || `Project_Group${group.assignmentNumber}`}
+                            </span>
                         </div>
-                        <div className="flex items-center gap-4 bg-white dark:bg-[#0B1120] border border-slate-100 dark:border-white/5 rounded-xl px-4 py-2 text-xs font-black text-slate-400 dark:text-slate-500">
-                            <span>-</span>
-                            <span className="w-12 text-center text-[#1D68E3]">100%</span>
-                            <span>+</span>
-                            <div className="w-px h-3 bg-white/5 mx-2"></div>
-                            <span>Page 1 of 42</span>
-                        </div>
+                        {docUrl && (
+                            <a 
+                                href={docUrl} 
+                                download 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 bg-[#1D68E3] text-white px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20"
+                            >
+                                <Download className="h-4 w-4" /> Download
+                            </a>
+                        )}
                     </div>
-                    <div className="flex-1 bg-slate-100 dark:bg-[#010409] p-10 flex justify-center overflow-auto">
-                        <div className="w-full max-w-[600px] bg-white dark:bg-[#0D1117] shadow-2xl rounded-sm aspect-[1/1.41] p-16 text-center space-y-10 border border-slate-100 dark:border-white/5">
-                            <div className="space-y-2">
-                                <h2 className="text-2xl font-black text-slate-800 dark:text-slate-200 uppercase tracking-tight">University of Technology</h2>
-                                <p className="text-slate-500 font-bold">Department of Computer Science</p>
+
+                    <div className="flex-1 bg-slate-100 dark:bg-[#010409] p-4 flex justify-center overflow-auto">
+                        {docUrl ? (
+                            isPdf ? (
+                                <iframe 
+                                    src={docUrl} 
+                                    title="Project Document" 
+                                    className="w-full h-full min-h-[750px] rounded-lg border-0"
+                                />
+                            ) : (
+                                /* Non-PDF file — show a download card */
+                                <div className="flex flex-col items-center justify-center text-center space-y-8 py-20">
+                                    <div className="w-28 h-28 bg-white dark:bg-[#0F172A] rounded-3xl flex items-center justify-center shadow-xl border border-slate-100 dark:border-white/5">
+                                        <FileText className="h-14 w-14 text-[#1D68E3]" />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
+                                            {group.originalFileName}
+                                        </h3>
+                                        <p className="text-slate-500 font-bold text-sm">
+                                            Document submitted by student • Status: <span className="text-emerald-500">{group.status}</span>
+                                        </p>
+                                    </div>
+                                    <a 
+                                        href={docUrl} 
+                                        download 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        className="bg-[#1D68E3] text-white px-10 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:scale-[1.02] transition-all shadow-lg shadow-blue-500/20 flex items-center gap-3"
+                                    >
+                                        <Download className="h-5 w-5" /> Download Document
+                                    </a>
+                                </div>
+                            )
+                        ) : (
+                            /* No document submitted yet */
+                            <div className="flex flex-col items-center justify-center text-center space-y-8 py-20">
+                                <div className="w-28 h-28 bg-white dark:bg-[#0F172A] rounded-3xl flex items-center justify-center shadow-xl border-2 border-dashed border-slate-200 dark:border-white/10">
+                                    <FileText className="h-14 w-14 text-slate-300 dark:text-slate-700" />
+                                </div>
+                                <div className="space-y-2">
+                                    <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
+                                        No Document Submitted
+                                    </h3>
+                                    <p className="text-slate-500 font-bold text-sm max-w-md">
+                                        The students have not yet uploaded their project documentation. Once submitted, the document will appear here for review.
+                                    </p>
+                                </div>
+                                <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 rounded-2xl px-6 py-3 text-amber-600 text-xs font-black uppercase tracking-widest">
+                                    Awaiting Submission
+                                </div>
                             </div>
-                            <div className="w-24 h-24 bg-slate-50 dark:bg-[#0B1120] rounded-3xl mx-auto flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner">
-                                <FileText className="h-10 w-10 text-slate-300 dark:text-slate-700" />
-                            </div>
-                            <div className="space-y-4">
-                                <h1 className="text-3xl font-black text-[#1D68E3] leading-tight uppercase">
-                                    Development of an Automated Document Verification System using Machine Learning
-                                </h1>
-                            </div>
-                            <div className="pt-20 text-slate-600 font-bold uppercase tracking-[0.2em] text-[10px]">
-                                Project Submission - 2024
-                            </div>
-                        </div>
+                        )}
                     </div>
                 </div>
             </div>
@@ -140,19 +184,21 @@ const GroupDetailPage = () => {
                 <div className="bg-white dark:bg-[#0F172A] rounded-[40px] border border-slate-100 dark:border-white/5 shadow-2xl p-8 space-y-6">
                     <div className="flex items-center gap-3 text-[#1D68E3]">
                         <BarChart3 className="h-5 w-5" />
-                        <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-700 dark:text-[#1D68E3]">Submission Stats</h3>
+                        <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-700 dark:text-[#1D68E3]">Submission Info</h3>
                     </div>
                     <div className="space-y-4">
-                        {[
-                            { label: 'Words:', value: '12,450', boldValue: true },
-                            { label: 'References:', value: '34', boldValue: true },
-                            { label: 'Late Submission:', value: 'No (On Time)', color: 'text-emerald-500' },
-                        ].map((stat, i) => (
-                            <div key={i} className="flex justify-between items-center text-sm">
-                                <span className="text-slate-400 dark:text-slate-500 font-bold">{stat.label}</span>
-                                <span className={`font-black ${stat.color || 'text-slate-700 dark:text-slate-300'}`}>{stat.value}</span>
-                            </div>
-                        ))}
+                        <div className="flex justify-between items-center text-sm">
+                            <span className="text-slate-400 dark:text-slate-500 font-bold">Status:</span>
+                            <span className={`font-black ${group.status === 'SUBMITTED' ? 'text-emerald-500' : 'text-slate-700 dark:text-slate-300'}`}>{group.status}</span>
+                        </div>
+                        <div className="flex justify-between items-center text-sm">
+                            <span className="text-slate-400 dark:text-slate-500 font-bold">File:</span>
+                            <span className="font-black text-slate-700 dark:text-slate-300 truncate max-w-[180px]">{group.originalFileName || 'None'}</span>
+                        </div>
+                        <div className="flex justify-between items-center text-sm">
+                            <span className="text-slate-400 dark:text-slate-500 font-bold">Submitted:</span>
+                            <span className={`font-black ${group.documentUrl ? 'text-emerald-500' : 'text-amber-500'}`}>{group.documentUrl ? 'Yes' : 'Not yet'}</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -558,10 +604,23 @@ const GroupDetailPage = () => {
                     </div>
 
                     <div className="flex items-center gap-4 w-full lg:w-auto">
-                        <button className="flex-1 lg:flex-none flex items-center justify-center gap-3 bg-white dark:bg-[#0F172A] border border-slate-100 dark:border-white/5 text-slate-700 dark:text-slate-300 px-6 py-4 rounded-2xl font-black text-[14px] hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-xl">
-                            <Download className="h-5 w-5" />
-                            Download Files
-                        </button>
+                        {group.documentUrl ? (
+                            <a 
+                                href={`http://localhost:5000${group.documentUrl}`} 
+                                download 
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 lg:flex-none flex items-center justify-center gap-3 bg-white dark:bg-[#0F172A] border border-slate-100 dark:border-white/5 text-slate-700 dark:text-slate-300 px-6 py-4 rounded-2xl font-black text-[14px] hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-xl"
+                            >
+                                <Download className="h-5 w-5" />
+                                Download Files
+                            </a>
+                        ) : (
+                            <button disabled className="opacity-50 flex-1 lg:flex-none flex items-center justify-center gap-3 bg-white dark:bg-[#0F172A] border border-slate-100 dark:border-white/5 text-slate-700 dark:text-slate-300 px-6 py-4 rounded-2xl font-black text-[14px] shadow-xl cursor-not-allowed">
+                                <Download className="h-5 w-5" />
+                                No Files Yet
+                            </button>
+                        )}
                         <button className="flex-1 lg:flex-none flex items-center justify-center gap-3 bg-[#1D68E3] text-white px-8 py-4 rounded-2xl font-black text-[14px] hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-blue-500/20">
                             <CheckCircle2 className="h-5 w-5" />
                             Approve Project

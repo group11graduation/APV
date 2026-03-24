@@ -1,5 +1,6 @@
 import Assignment from '../models/Assignment.js';
 import Teacher from '../../admin/models/Teacher.js';
+import Subject from '../../admin/models/Subject.js';
 import Student from '../../admin/models/Student.js';
 import Class from '../../admin/models/Class.js';
 
@@ -22,20 +23,28 @@ export const createAssignment = async (req, res) => {
             return res.status(404).json({ success: false, message: 'Teacher profile not found' });
         }
 
-        // assignedClasses can come as a JSON string array or repeated fields
-        let assignedClasses = req.body.assignedClasses;
-        if (typeof assignedClasses === 'string') {
-            try { assignedClasses = JSON.parse(assignedClasses); } catch { assignedClasses = [assignedClasses]; }
+        const subjectId = req.body.subject;
+        if (!subjectId) {
+            return res.status(400).json({ success: false, message: 'Subject is required' });
         }
-        if (!Array.isArray(assignedClasses)) assignedClasses = [];
-        assignedClasses = assignedClasses.map(c => c.toUpperCase());
+
+        // Verify subject and teacher allocation
+        const subject = await Subject.findById(subjectId);
+        if (!subject) {
+            return res.status(404).json({ success: false, message: 'Subject not found' });
+        }
+
+        const isAllocated = subject.allocations.some(a => a.teacher.toString() === teacher._id.toString());
+        if (!isAllocated) {
+            return res.status(403).json({ success: false, message: 'You are not allocated to teach this subject' });
+        }
 
         const assignment = await Assignment.create({
             teacher: teacher._id,
             title: req.body.title || '',
+            subject: subjectId,
             assignmentFile: `/uploads/assignments/${req.file.filename}`,
             originalFileName: req.file.originalname,
-            assignedClasses,
             deadline: req.body.deadline ? new Date(req.body.deadline) : null
         });
 
@@ -54,23 +63,32 @@ export const getMyAssignments = async (req, res) => {
         const teacher = await getTeacher(req.user.id);
         if (!teacher) return res.status(404).json({ success: false, message: 'Teacher profile not found' });
 
-        const assignments = await Assignment.find({ teacher: teacher._id }).sort({ createdAt: -1 });
+        const assignments = await Assignment.find({ teacher: teacher._id })
+            .populate('subject')
+            .sort({ createdAt: -1 });
 
-        // Enrich with class titles and submission count
-        const enriched = await Promise.all(assignments.map(async (a) => {
-            const classDocs = await Class.find({ code: { $in: a.assignedClasses } });
+        // Enrich with subject titles and submission count
+        const enriched = assignments.filter(a => a.subject).map(a => {
+            // Find the allocation for this specific teacher
+            const allocation = a.subject.allocations.find(alloc => alloc.teacher.toString() === teacher._id.toString());
+            const classCode = allocation ? allocation.classId : 'Unknown';
+
             return {
                 _id: a._id,
                 title: a.title,
                 originalFileName: a.originalFileName,
                 assignmentFile: a.assignmentFile,
-                assignedClasses: a.assignedClasses,
-                classNames: classDocs.map(c => c.title),
+                subject: {
+                    _id: a.subject._id,
+                    name: a.subject.name,
+                    code: a.subject.code,
+                    classId: classCode
+                },
                 deadline: a.deadline,
                 submissionCount: a.submissions.length,
                 createdAt: a.createdAt
             };
-        }));
+        });
 
         res.status(200).json({ success: true, count: enriched.length, data: enriched });
     } catch (error) {
@@ -87,22 +105,25 @@ export const getAssignmentById = async (req, res) => {
         const teacher = await getTeacher(req.user.id);
         if (!teacher) return res.status(404).json({ success: false, message: 'Teacher profile not found' });
 
-        const assignment = await Assignment.findById(req.params.id);
+        const assignment = await Assignment.findById(req.params.id)
+            .populate('subject');
+
         if (!assignment) return res.status(404).json({ success: false, message: 'Assignment not found' });
         if (assignment.teacher.toString() !== teacher._id.toString()) {
             return res.status(403).json({ success: false, message: 'Not authorized' });
         }
 
-        // Get class titles
-        const classDocs = await Class.find({ code: { $in: assignment.assignedClasses } });
+        const allocation = assignment.subject.allocations.find(alloc => alloc.teacher.toString() === teacher._id.toString());
+        const classCode = allocation ? allocation.classId : 'Unknown';
 
-        // Get all students from assigned classes to show who hasn't submitted
-        const allStudents = await Student.find({ classId: { $in: assignment.assignedClasses } });
+        // Get class document for the name
+        const classDoc = await Class.findOne({ code: classCode });
 
-        const submittedIds = assignment.submissions.map(s => s.studentId.toString());
+        // Get all students from this class code
+        const allStudents = await Student.find({ classId: classCode });
 
         const studentRows = allStudents.map(s => {
-            const sub = assignment.submissions.find(sub => sub.studentId.toString() === s._id.toString());
+            const sub = assignment.submissions.find(sub => sub.studentId && sub.studentId.toString() === s._id.toString());
             return {
                 studentId: s._id,
                 studentName: s.name,
@@ -121,8 +142,14 @@ export const getAssignmentById = async (req, res) => {
                 title: assignment.title,
                 assignmentFile: assignment.assignmentFile,
                 originalFileName: assignment.originalFileName,
-                assignedClasses: assignment.assignedClasses,
-                classNames: classDocs.map(c => c.title),
+                subject: {
+                    _id: assignment.subject._id,
+                    name: assignment.subject.name,
+                    code: assignment.subject.code,
+                    classId: classCode
+                },
+                classNames: classDoc ? [classDoc.title] : [], // Backwards compatibility for frontend
+                assignedClasses: [classCode], // Backwards compatibility for frontend
                 deadline: assignment.deadline,
                 createdAt: assignment.createdAt,
                 students: studentRows
@@ -165,15 +192,16 @@ export const submitAssignment = async (req, res) => {
             return res.status(400).json({ success: false, message: 'Submission file is required' });
         }
 
-        const assignment = await Assignment.findById(req.params.id);
+        const assignment = await Assignment.findById(req.params.id).populate('subject');
         if (!assignment) return res.status(404).json({ success: false, message: 'Assignment not found' });
 
         // Find student profile
         const student = await Student.findOne({ userId: req.user.id });
         if (!student) return res.status(404).json({ success: false, message: 'Student profile not found' });
 
-        // Verify student belongs to one of the assigned classes
-        if (!assignment.assignedClasses.includes(student.classId?.toUpperCase())) {
+        // Verify student belongs to one of the allocated classes for this subject
+        const isAllocated = assignment.subject.allocations.some(a => a.classId === student.classId?.toUpperCase());
+        if (!isAllocated) {
             return res.status(403).json({ success: false, message: 'This assignment is not for your class' });
         }
 

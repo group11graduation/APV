@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
     ClipboardList, Plus, Trash2, ChevronRight,
     Calendar, Users, FileText, Loader2, X, Upload,
-    CheckCircle2, Clock
+    CheckCircle2, Clock, BookOpen
 } from 'lucide-react';
 import teacherService from '../../../services/teacherService';
 
@@ -12,14 +12,14 @@ const BASE_URL = 'http://localhost:5000';
 const Assignments = () => {
     const navigate = useNavigate();
     const [assignments, setAssignments] = useState([]);
-    const [classes, setClasses] = useState([]);
+    const [subjects, setSubjects] = useState([]);
     const [loading, setLoading] = useState(true);
     const [showModal, setShowModal] = useState(false);
 
     // Form state
     const [title, setTitle] = useState('');
     const [deadline, setDeadline] = useState('');
-    const [selectedClasses, setSelectedClasses] = useState([]);
+    const [selectedSubject, setSelectedSubject] = useState('');
     const [file, setFile] = useState(null);
     const [submitting, setSubmitting] = useState(false);
     const [dragOver, setDragOver] = useState(false);
@@ -27,12 +27,12 @@ const Assignments = () => {
 
     const fetchData = async () => {
         try {
-            const [aRes, cRes] = await Promise.all([
+            const [aRes, sRes] = await Promise.all([
                 teacherService.getMyAssignments(),
-                teacherService.getMyClasses()
+                teacherService.getMySubjects()
             ]);
             if (aRes.success) setAssignments(aRes.data);
-            if (cRes.success) setClasses(cRes.data);
+            if (sRes.success) setSubjects(sRes.data);
         } catch (err) {
             console.error(err);
         } finally {
@@ -41,12 +41,6 @@ const Assignments = () => {
     };
 
     useEffect(() => { fetchData(); }, []);
-
-    const toggleClass = (code) => {
-        setSelectedClasses(prev =>
-            prev.includes(code) ? prev.filter(c => c !== code) : [...prev, code]
-        );
-    };
 
     const handleDrop = (e) => {
         e.preventDefault();
@@ -58,14 +52,14 @@ const Assignments = () => {
     const handleCreate = async (e) => {
         e.preventDefault();
         if (!file) return alert('Please upload an assignment file.');
-        if (selectedClasses.length === 0) return alert('Please select at least one class.');
+        if (!selectedSubject) return alert('Please select a subject to assign to.');
         setSubmitting(true);
         try {
             const formData = new FormData();
             formData.append('assignmentFile', file);
             formData.append('title', title);
             formData.append('deadline', deadline);
-            selectedClasses.forEach(c => formData.append('assignedClasses', c));
+            formData.append('subject', selectedSubject);
             await teacherService.createAssignment(formData);
             setShowModal(false);
             resetForm();
@@ -79,7 +73,7 @@ const Assignments = () => {
     };
 
     const resetForm = () => {
-        setTitle(''); setDeadline(''); setSelectedClasses([]); setFile(null);
+        setTitle(''); setDeadline(''); setSelectedSubject(''); setFile(null);
     };
 
     const handleDelete = async (id, e) => {
@@ -156,12 +150,15 @@ const Assignments = () => {
                                     {a.title || a.originalFileName}
                                 </h3>
                                 <div className="flex flex-wrap gap-3 text-xs font-bold text-slate-500">
-                                    {/* Classes */}
+                                    {/* Subject */}
+                                    <span className="flex items-center gap-1">
+                                        <BookOpen className="h-3.5 w-3.5" />
+                                        {a.subject ? a.subject.name : 'Unknown Subject'}
+                                    </span>
+                                    {/* Class */}
                                     <span className="flex items-center gap-1">
                                         <Users className="h-3.5 w-3.5" />
-                                        {a.classNames && a.classNames.length > 0
-                                            ? a.classNames.join(', ')
-                                            : a.assignedClasses.join(', ')}
+                                        {a.subject ? a.subject.classId : 'Unknown Class'}
                                     </span>
                                     {/* Deadline */}
                                     <span className={`flex items-center gap-1 ${isPast(a.deadline) ? 'text-rose-400' : 'text-slate-500'}`}>
@@ -179,11 +176,11 @@ const Assignments = () => {
                             {/* Badges */}
                             <div className="flex items-center gap-3">
                                 <div className="flex gap-1.5">
-                                    {a.assignedClasses.map(c => (
-                                        <span key={c} className="text-[11px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-full">
-                                            {c}
+                                    {a.subject && (
+                                        <span className="text-[11px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-full">
+                                            {a.subject.code}
                                         </span>
-                                    ))}
+                                    )}
                                 </div>
                                 <button
                                     onClick={(e) => handleDelete(a._id, e)}
@@ -225,7 +222,7 @@ const Assignments = () => {
                                     placeholder="e.g. Midterm Project, Week 5 Quiz..."
                                     value={title}
                                     onChange={e => setTitle(e.target.value)}
-                                    className="w-full bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-white/5 rounded-2xl px-4 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 outline-none focus:border-blue-500/50 transition-all"
+                                    className="w-full bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-white/5 rounded-2xl px-4 py-3 text-sm font-bold text-black dark:text-white placeholder-slate-400 dark:placeholder-slate-600 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                                 />
                             </div>
 
@@ -260,26 +257,27 @@ const Assignments = () => {
                                 </div>
                             </div>
 
-                            {/* Class Selector */}
+                            {/* Subject Selector */}
                             <div>
                                 <label className="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">
-                                    Assign to Classes <span className="text-rose-400">*</span>
+                                    Assign to Subject <span className="text-rose-400">*</span>
                                 </label>
-                                {classes.length === 0 ? (
-                                    <p className="text-slate-400 text-sm">No classes found.</p>
+                                {subjects.length === 0 ? (
+                                    <p className="text-slate-400 text-sm">No subjects found. An Admin must assign you to a subject.</p>
                                 ) : (
-                                    <div className="flex flex-wrap gap-2">
-                                        {classes.map(c => (
-                                            <button
-                                                key={c.code}
-                                                type="button"
-                                                onClick={() => toggleClass(c.code)}
-                                                className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border ${selectedClasses.includes(c.code) ? 'bg-[#1D68E3] text-white border-blue-600 shadow-lg shadow-blue-500/20' : 'bg-slate-50 dark:bg-[#0B1120] text-slate-500 border-slate-200 dark:border-white/5 hover:border-blue-400'}`}
-                                            >
-                                                {c.code} — {c.title}
-                                            </button>
+                                    <select
+                                        value={selectedSubject}
+                                        onChange={e => setSelectedSubject(e.target.value)}
+                                        className="w-full bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-white/5 rounded-2xl px-4 py-3 text-sm font-bold text-black dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                                        required
+                                    >
+                                        <option value="">Select a Subject...</option>
+                                        {subjects.map(s => (
+                                            <option key={s._id} value={s._id}>
+                                                {s.code} - {s.name} (Class {s.classId})
+                                            </option>
                                         ))}
-                                    </div>
+                                    </select>
                                 )}
                             </div>
 
@@ -292,7 +290,7 @@ const Assignments = () => {
                                     type="date"
                                     value={deadline}
                                     onChange={e => setDeadline(e.target.value)}
-                                    className="w-full bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-white/5 rounded-2xl px-4 py-3 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-blue-500/50 transition-all"
+                                    className="w-full bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-white/5 rounded-2xl px-4 py-3 text-sm font-bold text-black dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                                 />
                             </div>
 

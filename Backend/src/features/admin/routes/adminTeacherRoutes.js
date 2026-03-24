@@ -6,7 +6,8 @@ import {
     updateTeacher,
     deleteTeacher,
     generatePasscode,
-    assignClasses
+    assignClasses,
+    toggleAdminStatus
 } from '../controllers/adminTeacherController.js';
 import { protect, authorize } from '../../../middleware/auth.js';
 
@@ -29,5 +30,6 @@ router
 
 router.patch('/:id/passcode', generatePasscode);
 router.patch('/:id/classes', assignClasses);
+router.route('/:id/toggle-admin').patch(toggleAdminStatus);
 
 export default router;

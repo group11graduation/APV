@@ -23,6 +23,12 @@ const getMyClasses = async () => {
     return response.data;
 };
 
+// Get teacher's assigned subjects
+const getMySubjects = async () => {
+    const response = await axios.get(API_URL + 'subjects', getAuthHeaders());
+    return response.data;
+};
+
 // Get details of a specific assigned class
 const getClassDetails = async (classId) => {
     const response = await axios.get(`${API_URL}classes/${classId}`, getAuthHeaders());
@@ -56,6 +62,7 @@ const getAllGroups = async () => {
 const teacherService = {
     getDashboardStats,
     getMyClasses,
+    getMySubjects,
     getClassDetails,
     getClassStudents,
     getGroups,

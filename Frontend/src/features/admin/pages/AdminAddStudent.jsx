@@ -247,7 +247,7 @@ const AdminAddStudent = () => {
                                         value={formData.name}
                                         onChange={handleChange}
                                         placeholder="e.g. Maxamed Cabdi Faarax"
-                                        className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all placeholder:text-slate-300 dark:placeholder:text-slate-600 text-[#0F172A] dark:text-white"
+                                        className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all text-slate-800 dark:text-white"
                                     />
                                 </div>
 
@@ -261,7 +261,7 @@ const AdminAddStudent = () => {
                                             value={formData.email}
                                             onChange={handleChange}
                                             placeholder="student@example.com"
-                                            className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all placeholder:text-slate-300 dark:placeholder:text-slate-600 text-[#0F172A] dark:text-white"
+                                            className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all text-slate-800 dark:text-white"
                                         />
                                     </div>
                                     <div>
@@ -272,7 +272,7 @@ const AdminAddStudent = () => {
                                             value={formData.phone}
                                             onChange={handleChange}
                                             placeholder="+252 ..."
-                                            className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all placeholder:text-slate-300 dark:placeholder:text-slate-600 text-[#0F172A] dark:text-white"
+                                            className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all text-slate-800 dark:text-white"
                                         />
                                     </div>
                                 </div>
@@ -284,7 +284,7 @@ const AdminAddStudent = () => {
                                             name="gender"
                                             value={formData.gender}
                                             onChange={handleChange}
-                                            className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] appearance-none focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all text-[#0F172A] dark:text-white"
+                                            className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all text-slate-800 dark:text-white"
                                         >
                                             <option>Select Gender</option>
                                             <option>Male</option>
@@ -495,8 +495,10 @@ const AdminAddStudent = () => {
                                         onChange={handleChange}
                                         className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] appearance-none focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all text-[#0F172A] dark:text-white font-medium"
                                     >
-                                        <option>Main Campus (Mogadishu)</option>
-                                        <option>Hargeisa Campus</option>
+                                        <option value="">Select Campus</option>
+                                        <option>Campus 1</option>
+                                        <option>Campus 2</option>
+                                        <option>Campus 3</option>
                                     </select>
                                     <ChevronDown className="absolute right-5 top-[46px] h-4 w-4 text-slate-400 dark:text-slate-500 pointer-events-none" />
                                 </div>
@@ -535,7 +537,7 @@ const AdminAddStudent = () => {
                                     value={formData.classId}
                                     onChange={handleChange}
                                     disabled={loadingClasses}
-                                    className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] appearance-none focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all text-[#0F172A] dark:text-white font-medium disabled:bg-slate-50 dark:disabled:bg-slate-800/50"
+                                    className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-5 text-[15px] appearance-none focus:ring-2 focus:ring-blue-500/10 focus:border-[#1D68E3] outline-none transition-all text-slate-800 dark:text-white font-medium disabled:bg-slate-50 dark:disabled:bg-slate-800/50"
                                 >
                                     {loadingClasses ? (
                                         <option>Loading classes...</option>

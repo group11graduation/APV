@@ -27,6 +27,11 @@ const userSchema = new mongoose.Schema({
         enum: ['admin', 'teacher', 'student'],
         default: 'student'
     },
+    roles: {
+        type: [String],
+        enum: ['admin', 'teacher', 'student'],
+        default: ['student']
+    },
     accountStatus: {
         type: String,
         enum: ['active', 'suspended', 'pending'],
@@ -38,6 +43,17 @@ const userSchema = new mongoose.Schema({
     }
 }, {
     timestamps: true
+});
+
+// Sync roles before saving
+userSchema.pre('save', function (next) {
+    if (this.isModified('role') && (!this.roles || this.roles.length === 0 || this.roles[0] === 'student' && this.role !== 'student')) {
+        this.roles = [this.role];
+    }
+    if (this.isModified('roles') && this.roles.length > 0) {
+        this.role = this.roles[0]; // Keep role as primary for legacy checks
+    }
+    next();
 });
 
 // Match user entered passcode directly in database

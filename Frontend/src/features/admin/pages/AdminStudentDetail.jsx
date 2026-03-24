@@ -42,6 +42,9 @@ const AdminStudentDetail = () => {
     const [classes, setClasses] = useState([]);
     const [loadingClasses, setLoadingClasses] = useState(false);
 
+    // Certificate Preview State
+    const [isCertModalOpen, setIsCertModalOpen] = useState(false);
+
     // Photo Edit States
     const fileInputRef = React.useRef(null);
     const [uploadingPhoto, setUploadingPhoto] = useState(false);
@@ -67,7 +70,7 @@ const AdminStudentDetail = () => {
                     // Initialize edit form with fetched data
                     setEditForm({
                         name: response.data.name || '',
-                        email: response.data.userId?.email || '',
+                        email: response.data.email || response.data.userId?.email || '',
                         photo: response.data.photo || '',
                         classId: response.data.classId || '',
                         phone: response.data.personalInfo?.phone || '',
@@ -162,6 +165,7 @@ const AdminStudentDetail = () => {
         try {
             const payload = {
                 name: editForm.name,
+                email: editForm.email,
                 photo: editForm.photo,
                 classId: editForm.classId,
                 personalInfo: {
@@ -171,10 +175,9 @@ const AdminStudentDetail = () => {
                 },
                 parentDetails: {
                     fatherName: editForm.fatherName,
-                    fatherOccupation: editForm.fatherOccupation, // Added
+                    fatherContact: editForm.fatherContact,
                     motherName: editForm.motherName,
-                    motherOccupation: editForm.motherOccupation, // Added
-                    emergencyContact: editForm.emergencyContact // Added
+                    motherContact: editForm.motherContact
                 },
                 educationalBackground: {
                     highSchoolName: editForm.highSchoolName,
@@ -271,7 +274,7 @@ const AdminStudentDetail = () => {
                                         value={editForm.name}
                                         onChange={handleEditChange}
                                         placeholder="Student Name"
-                                        className="text-[32px] font-black tracking-tight leading-tight w-full border-b-2 border-blue-500 focus:outline-none bg-slate-50 dark:bg-slate-900 px-2 rounded-t-md dark:text-white transition-colors"
+                                        className="text-[32px] font-black tracking-tight leading-tight w-full border-b-2 border-blue-500 focus:outline-none bg-slate-50 dark:bg-slate-900 px-2 rounded-t-md text-slate-900 dark:text-white transition-colors"
                                     />
                                     <div className="flex flex-col gap-2">
                                         <label className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest transition-colors">Profile Picture Control</label>
@@ -299,13 +302,13 @@ const AdminStudentDetail = () => {
                                                 value={editForm.photo}
                                                 onChange={handleEditChange}
                                                 placeholder="https://example.com/avatar.jpg"
-                                                className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg py-2 px-4 text-[13px] font-medium outline-none focus:ring-2 focus:ring-blue-500/10 dark:text-white transition-colors"
+                                                className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg py-2 px-4 text-[13px] font-medium outline-none focus:ring-2 focus:ring-blue-500/10 text-slate-800 dark:text-white transition-colors"
                                             />
                                         </div>
                                     </div>
                                 </div>
                             ) : (
-                                <h1 className="text-2xl md:text-3xl lg:text-4xl font-black tracking-tight mb-2 leading-tight dark:text-white transition-colors">{student.name}</h1>
+                                <h1 className="text-2xl md:text-3xl lg:text-4xl font-black tracking-tight mb-2 leading-tight text-slate-900 dark:text-white transition-colors">{student.name}</h1>
                             )}
 
                             <div className="flex flex-wrap items-center gap-3 text-[14px] font-bold mt-2">
@@ -322,7 +325,7 @@ const AdminStudentDetail = () => {
                                             value={editForm.classId}
                                             onChange={handleEditChange}
                                             disabled={loadingClasses}
-                                            className="border-b border-blue-500 bg-transparent outline-none text-[#1D68E3] font-bold"
+                                            className="border-b border-blue-500 bg-slate-50 dark:bg-slate-900 outline-none text-[#1D68E3] dark:text-blue-400 font-bold px-2 rounded-t-md text-slate-900 dark:text-white transition-colors"
                                         >
                                             {loadingClasses ? (
                                                 <option>Loading...</option>
@@ -394,34 +397,38 @@ const AdminStudentDetail = () => {
                             <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Email Address (Login)</p>
-                                    <p className="text-[15px] font-bold text-slate-500 dark:text-slate-400 transition-colors">{student.userId?.email || 'N/A'}</p>
+                                    {isEditing ? (
+                                        <input type="email" name="email" value={editForm.email} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
+                                    ) : (
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.email || student.userId?.email || 'N/A'}</p>
+                                    )}
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Date of Birth</p>
                                     {isEditing ? (
-                                        <input type="date" name="dob" value={editForm.dob} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <input type="date" name="dob" value={editForm.dob} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.personalInfo?.dob ? new Date(student.personalInfo.dob).toLocaleDateString() : 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.personalInfo?.dob ? new Date(student.personalInfo.dob).toLocaleDateString() : 'N/A'}</p>
                                     )}
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Gender</p>
                                     {isEditing ? (
-                                        <select name="gender" value={editForm.gender} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors">
+                                        <select name="gender" value={editForm.gender} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors">
                                             <option>Male</option>
                                             <option>Female</option>
                                             <option>Unknown</option>
                                         </select>
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.personalInfo?.gender || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.personalInfo?.gender || 'N/A'}</p>
                                     )}
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Phone Number</p>
                                     {isEditing ? (
-                                        <input type="text" name="phone" value={editForm.phone} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <input type="text" name="phone" value={editForm.phone} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.personalInfo?.phone || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.personalInfo?.phone || 'N/A'}</p>
                                     )}
                                 </div>
                             </div>
@@ -437,17 +444,17 @@ const AdminStudentDetail = () => {
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">High School</p>
                                     {isEditing ? (
-                                        <input type="text" name="highSchoolName" value={editForm.highSchoolName} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <input type="text" name="highSchoolName" value={editForm.highSchoolName} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.educationalBackground?.highSchoolName || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.educationalBackground?.highSchoolName || 'N/A'}</p>
                                     )}
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Graduation Year</p>
                                     {isEditing ? (
-                                        <input type="text" name="graduationYear" value={editForm.graduationYear} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <input type="text" name="graduationYear" value={editForm.graduationYear} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.educationalBackground?.graduationYear || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.educationalBackground?.graduationYear || 'N/A'}</p>
                                     )}
                                 </div>
 
@@ -498,7 +505,7 @@ const AdminStudentDetail = () => {
                                                     <input
                                                         type="text"
                                                         placeholder="Paste new direct document URL..."
-                                                        className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-[13px] focus:ring-2 focus:ring-blue-500/10 outline-none dark:text-white transition-colors"
+                                                        className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-[13px] focus:ring-2 focus:ring-blue-500/10 outline-none text-slate-800 dark:text-white transition-colors"
                                                         value={editCertUrl}
                                                         onChange={(e) => {
                                                             setEditCertUrl(e.target.value);
@@ -522,14 +529,12 @@ const AdminStudentDetail = () => {
                                                     </span>
                                                 </div>
                                                 <div className="flex items-center gap-2 shrink-0">
-                                                    <a
-                                                        href={student.educationalBackground.certificateUrl}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
+                                                    <button
+                                                        onClick={() => setIsCertModalOpen(true)}
                                                         className="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-4 py-2 rounded-lg text-[13px] font-bold hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-[#1D68E3] transition-all shadow-sm"
                                                     >
                                                         <Eye className="h-4 w-4" /> View
-                                                    </a>
+                                                    </button>
                                                     <a
                                                         href={student.educationalBackground.certificateUrl}
                                                         download="High_School_Certificate"
@@ -561,41 +566,33 @@ const AdminStudentDetail = () => {
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Father's Name</p>
                                     {isEditing ? (
-                                        <input type="text" name="fatherName" value={editForm.fatherName} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <input type="text" name="fatherName" value={editForm.fatherName} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.parentDetails?.fatherName || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.parentDetails?.fatherName || 'N/A'}</p>
                                     )}
                                 </div>
                                 <div>
-                                    <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Father's Occupation</p>
+                                    <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Father's Contact</p>
                                     {isEditing ? (
-                                        <input type="text" name="fatherOccupation" value={editForm.fatherOccupation} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <input type="text" name="fatherContact" placeholder="+252..." value={editForm.fatherContact} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.parentDetails?.fatherOccupation || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.parentDetails?.fatherContact || 'N/A'}</p>
                                     )}
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Mother's Name</p>
                                     {isEditing ? (
-                                        <input type="text" name="motherName" value={editForm.motherName} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <input type="text" name="motherName" value={editForm.motherName} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.parentDetails?.motherName || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.parentDetails?.motherName || 'N/A'}</p>
                                     )}
                                 </div>
                                 <div>
-                                    <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Mother's Occupation</p>
+                                    <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Mother's Contact</p>
                                     {isEditing ? (
-                                        <input type="text" name="motherOccupation" value={editForm.motherOccupation} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <input type="text" name="motherContact" placeholder="+252..." value={editForm.motherContact} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.parentDetails?.motherOccupation || 'N/A'}</p>
-                                    )}
-                                </div>
-                                <div className="md:col-span-2">
-                                    <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 transition-colors">Emergency Contact</p>
-                                    {isEditing ? (
-                                        <input type="text" name="emergencyContact" value={editForm.emergencyContact} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
-                                    ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.parentDetails?.emergencyContact || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.parentDetails?.motherContact || 'N/A'}</p>
                                     )}
                                 </div>
                             </div>
@@ -614,36 +611,46 @@ const AdminStudentDetail = () => {
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Faculty</p>
                                     {isEditing ? (
-                                        <input type="text" name="faculty" value={editForm.faculty} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <select name="faculty" value={editForm.faculty} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors">
+                                            <option value="">Select Faculty</option>
+                                            <option>Computer Science & IT</option>
+                                            <option>Engineering</option>
+                                            <option>Medicine</option>
+                                        </select>
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.academicInfo?.faculty || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.academicInfo?.faculty || 'N/A'}</p>
                                     )}
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Campus</p>
                                     {isEditing ? (
-                                        <input type="text" name="campus" value={editForm.campus} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <select name="campus" value={editForm.campus} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors">
+                                            <option value="">Select Campus</option>
+                                            <option>Campus 1</option>
+                                            <option>Campus 2</option>
+                                            <option>Campus 3</option>
+                                        </select>
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.academicInfo?.campus || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.academicInfo?.campus || 'N/A'}</p>
                                     )}
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Mode</p>
                                     {isEditing ? (
-                                        <select name="studyMode" value={editForm.studyMode} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors">
+                                        <select name="studyMode" value={editForm.studyMode} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors">
                                             <option>Full-time</option>
                                             <option>Part-time</option>
                                         </select>
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.academicInfo?.studyMode || 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.academicInfo?.studyMode || 'N/A'}</p>
                                     )}
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 transition-colors">Entry Date</p>
                                     {isEditing ? (
-                                        <input type="date" name="entryDate" value={editForm.entryDate} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 dark:text-white transition-colors" />
+                                        <input type="date" name="entryDate" value={editForm.entryDate} onChange={handleEditChange} className="w-full border p-2 rounded-lg bg-white dark:bg-slate-900 dark:border-slate-700 text-slate-800 dark:text-white transition-colors" />
                                     ) : (
-                                        <p className="text-[15px] font-bold dark:text-slate-200 transition-colors">{student.academicInfo?.entryDate ? new Date(student.academicInfo.entryDate).toLocaleDateString() : 'N/A'}</p>
+                                        <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200 transition-colors">{student.academicInfo?.entryDate ? new Date(student.academicInfo.entryDate).toLocaleDateString() : 'N/A'}</p>
                                     )}
                                 </div>
                             </div>
@@ -675,6 +682,68 @@ const AdminStudentDetail = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Certificate Modal */}
+            {isCertModalOpen && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-[32px] shadow-2xl overflow-hidden flex flex-col relative animate-in zoom-in-95 duration-200">
+                        {/* Modal Header */}
+                        <div className="px-8 py-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900 z-10">
+                            <div className="flex items-center gap-4">
+                                <div className="bg-blue-100 dark:bg-blue-500/10 p-2.5 rounded-xl">
+                                    <FileText className="h-5 w-5 text-[#1D68E3]" />
+                                </div>
+                                <div>
+                                    <h3 className="font-black text-slate-800 dark:text-white text-lg tracking-tight">High School Certificate</h3>
+                                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{student.name}'s Document</p>
+                                </div>
+                            </div>
+                            <button 
+                                onClick={() => setIsCertModalOpen(false)}
+                                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-all"
+                            >
+                                <X className="h-6 w-6" />
+                            </button>
+                        </div>
+
+                        {/* Modal Body (Preview) */}
+                        <div className="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50 dark:bg-slate-950/20">
+                            <div className="w-full flex justify-center bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-inner overflow-hidden min-h-[400px]">
+                                {student.educationalBackground?.certificateUrl?.toLowerCase().match(/\.(jpg|jpeg|png|webp|gif)$/) || student.educationalBackground?.certificateUrl?.startsWith('data:image') ? (
+                                    <img 
+                                        src={student.educationalBackground.certificateUrl} 
+                                        alt="Certificate Preview" 
+                                        className="max-w-full h-auto object-contain"
+                                    />
+                                ) : (
+                                    <iframe 
+                                        src={student.educationalBackground?.certificateUrl} 
+                                        className="w-full h-[600px] border-none" 
+                                        title="Certificate PDF Preview"
+                                    />
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Modal Footer */}
+                        <div className="px-8 py-5 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3 bg-white dark:bg-slate-900">
+                            <button 
+                                onClick={() => setIsCertModalOpen(false)}
+                                className="px-6 py-2.5 text-[13px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-600 transition-colors"
+                            >
+                                Close Preview
+                            </button>
+                            <a 
+                                href={student.educationalBackground?.certificateUrl} 
+                                download="High_School_Certificate"
+                                className="flex items-center gap-2 bg-[#1D68E3] text-white px-7 py-2.5 rounded-xl font-black text-[13px] uppercase tracking-widest hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/10 active:scale-[0.98]"
+                            >
+                                <Download className="h-4 w-4" /> Download Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

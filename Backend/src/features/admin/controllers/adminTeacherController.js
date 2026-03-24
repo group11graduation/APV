@@ -266,3 +266,58 @@ export const generatePasscode = async (req, res) => {
         });
     }
 };
+
+// @desc    Toggle admin status for a teacher
+// @route   PATCH /api/admin/teachers/:id/toggle-admin
+// @access  Private/Admin
+export const toggleAdminStatus = async (req, res) => {
+    try {
+        const teacher = await Teacher.findOne({ teacherId: req.params.id });
+
+        if (!teacher) {
+            return res.status(404).json({
+                success: false,
+                message: 'Teacher not found'
+            });
+        }
+
+        const user = await User.findById(teacher.userId);
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'Associated user account not found'
+            });
+        }
+
+        // Toggle 'admin' role in the roles array
+        const hasAdmin = (user.roles || []).includes('admin');
+        if (hasAdmin) {
+            user.roles = (user.roles || []).filter(r => r !== 'admin');
+        } else {
+            if (!user.roles) user.roles = [user.role];
+            if (!user.roles.includes('admin')) {
+                user.roles.push('admin');
+            }
+        }
+
+        // Ensure primary 'role' field is updated
+        user.role = user.roles && user.roles.length > 0 ? user.roles[0] : 'teacher';
+        
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: hasAdmin ? 'Admin status revoked' : 'Admin status granted',
+            data: {
+                roles: user.roles,
+                isAdmin: user.roles.includes('admin')
+            }
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'Server Error'
+        });
+    }
+};

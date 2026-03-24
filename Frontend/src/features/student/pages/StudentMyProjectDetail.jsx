@@ -10,49 +10,50 @@ import {
     Edit2,
     ShieldCheck
 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../../context/authContext';
+import StudentHeader from '../components/StudentHeader';
+import studentService from '../../../services/studentService';
+import { Loader2 } from 'lucide-react';
 import axios from 'axios';
 
 const StudentMyProjectDetail = () => {
     const { user } = useAuth();
     const navigate = useNavigate();
+    const { id } = useParams();
     
-    // Upload state (PRESERVED from previous logic)
-    const [uploadedFiles, setUploadedFiles] = useState([
-        {
-            name: 'SourceCode_v2_Stable.zip',
-            url: '#',
-            date: 'Oct 14',
-            size: '12.4 MB',
-            type: 'ZIP'
-        },
-        {
-            name: 'Technical_Specification_Draft.pdf',
-            url: '#',
-            date: 'Oct 12',
-            size: '4.1 MB',
-            type: 'PDF'
-        }
-    ]);
+    // Data state
+    const [project, setProject] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    // Abstract Edit State
+    const [isEditingAbstract, setIsEditingAbstract] = useState(false);
+    const [abstractText, setAbstractText] = useState("");
+
+    // Upload state
+    const [uploadedFiles, setUploadedFiles] = useState([]);
     const [isUploading, setIsUploading] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
     const fileInputRef = useRef(null);
 
-    // Abstract Edit State
-    const [isEditingAbstract, setIsEditingAbstract] = useState(false);
-    const [abstractText, setAbstractText] = useState(
-        "This project explores the implementation of sophisticated Finite State Machines (FSMs) within React.js applications to manage complex UI flows. By decoupling business logic from view components, we aim to reduce side-effect unpredictability and improve the overall testability of enterprise-grade frontend architectures.\n\nThe research focuses on the integration of XState with modern React hooks, analyzing performance bottlenecks in large-scale state trees and proposing a normalized schema for asynchronous data orchestration. The findings suggest a 40% reduction in state-related regression bugs when employing rigorous formal modeling over traditional imperative state management."
-    );
-
     useEffect(() => {
         window.scrollTo(0, 0);
-    }, []);
+        fetchProjectDetails();
+    }, [id]);
 
-    const handleAuthAction = () => {
-        if (!user) {
-            navigate('/login');
+    const fetchProjectDetails = async () => {
+        setLoading(true);
+        const res = await studentService.getProjectDetails(id);
+        if (res.success) {
+            setProject(res.data);
+            setAbstractText(res.data.description || res.data.title || "No description provided.");
         }
+        setLoading(false);
+    };
+
+    const handleLogout = () => {
+        logout();
+        navigate('/');
     };
 
     const handleFileUpload = async (file) => {
@@ -60,29 +61,44 @@ const StudentMyProjectDetail = () => {
         
         setIsUploading(true);
         const formData = new FormData();
-        formData.append('artifact', file);
+        formData.append('proposalFile', file);
 
         try {
-            const response = await axios.post('http://localhost:5000/api/upload/document', formData, {
-                headers: { 'Content-Type': 'multipart/form-data' }
+            const token = localStorage.getItem('token');
+            const response = await axios.post(`http://localhost:5000/api/student/projects/${id}/submit`, formData, {
+                headers: { 
+                    'Content-Type': 'multipart/form-data',
+                    Authorization: `Bearer ${token}`
+                }
             });
             
-            const sizeInMB = (file.size / (1024 * 1024)).toFixed(1);
-            const isPdf = file.type === 'application/pdf' || file.name.endsWith('.pdf');
-            const isZip = file.name.endsWith('.zip') || file.name.endsWith('.rar');
-            const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-            
-            setUploadedFiles(prev => [{
-                name: file.name,
-                url: response.data,
-                date: dateStr,
-                size: `${sizeInMB} MB`,
-                type: isPdf ? 'PDF' : isZip ? 'ZIP' : 'DOC'
-            }, ...prev]);
-            
+            if (response.data.success) {
+                const sizeInMB = (file.size / (1024 * 1024)).toFixed(1);
+                const isPdf = file.type === 'application/pdf' || file.name.endsWith('.pdf');
+                const isZip = file.name.endsWith('.zip') || file.name.endsWith('.rar');
+                const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                
+                setUploadedFiles(prev => [{
+                    name: file.name,
+                    url: response.data.data.documentUrl,
+                    date: dateStr,
+                    size: `${sizeInMB} MB`,
+                    type: isPdf ? 'PDF' : isZip ? 'ZIP' : 'DOC'
+                }, ...prev]);
+
+                // Update the local project state so the UI reflects the submission
+                setProject(prev => ({
+                    ...prev,
+                    status: 'SUBMITTED',
+                    documentUrl: response.data.data.documentUrl,
+                    originalFileName: response.data.data.originalFileName
+                }));
+
+                alert('Project proposal submitted successfully!');
+            }
         } catch (error) {
             console.error('Upload failed:', error);
-            alert('Failed to upload file. See console for details.');
+            alert(error.response?.data?.message || 'Failed to upload file.');
         } finally {
             setIsUploading(false);
             if (fileInputRef.current) {
@@ -110,53 +126,34 @@ const StudentMyProjectDetail = () => {
 
     return (
         <div className="min-h-screen bg-[#F8FAFB] font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
-            {/* Unified Navbar */}
-            <header className="bg-white/90 backdrop-blur-md z-50 border-b border-slate-100 flex items-center justify-between px-8 h-20 sticky top-0">
-                <Link to="/" className="flex items-center gap-2">
-                    <div className="w-10 h-10 bg-[#1D68E3] rounded-xl flex items-center justify-center">
-                        <ShieldCheck className="text-white h-6 w-6" />
-                    </div>
-                    <span className="text-2xl font-black tracking-tighter text-slate-900">ProjectVerify</span>
-                </Link>
-                
-                <nav className="hidden md:flex items-center gap-10">
-                    <Link to="/" className="text-[13px] font-bold text-slate-400 hover:text-slate-800 transition-colors uppercase tracking-widest">Home</Link>
-                    <Link to="/gallery" className="text-[13px] font-bold text-slate-400 hover:text-slate-800 transition-colors uppercase tracking-widest">Gallery</Link>
-                    <div className="relative">
-                        <Link to="/student" className="text-[13px] font-black text-[#1D68E3] uppercase tracking-widest">My Projects</Link>
-                        <div className="absolute -bottom-7 left-0 right-0 h-[3px] bg-[#1D68E3]"></div>
-                    </div>
-                    <Link to="/assignments" className="text-[13px] font-bold text-slate-400 hover:text-slate-800 transition-colors uppercase tracking-widest">Assignments</Link>
-                    <Link to="/about" className="text-[13px] font-bold text-slate-400 hover:text-slate-800 transition-colors uppercase tracking-widest">About</Link>
-                </nav>
+            {/* Standardized Header */}
+            <StudentHeader />
 
-                <button 
-                    onClick={handleAuthAction}
-                    className="bg-[#1D68E3] text-white px-8 py-2.5 rounded-xl font-bold text-sm tracking-wide hover:shadow-lg hover:shadow-blue-200 transition-all active:scale-95"
-                >
-                    {user ? 'Dashboard' : 'Login'}
-                </button>
-            </header>
-
-            <main className="max-w-[1300px] mx-auto px-8 py-10">
+            {loading ? (
+                <div className="flex flex-col items-center justify-center h-[60vh] gap-4">
+                    <Loader2 className="h-10 w-10 text-[#1D68E3] animate-spin" />
+                    <p className="font-bold text-slate-400 uppercase tracking-widest text-xs">Loading Project details...</p>
+                </div>
+            ) : (
+                <main className="max-w-[1300px] mx-auto px-8 py-10">
                 
                 {/* Page Header */}
                 <div className="mb-6">
                     <div className="flex justify-between items-start">
                         <div>
                             <div className="text-[10px] font-black text-[#1D68E3] uppercase tracking-[0.2em] mb-3">
-                                ENGINEERING / FRONTEND
+                                {project?.classCode} / {project?.type?.toUpperCase()}
                             </div>
                             <h1 className="text-[48px] font-black text-[#0F172A] leading-[1.05] tracking-tight max-w-[800px]">
-                                Architecting Resilient React.js State Machines
+                                {project?.title}
                             </h1>
                         </div>
                         <div className="flex gap-3 pt-2">
                             <div className="bg-slate-200 text-slate-600 px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest">
-                                IN REVIEW
+                                {project?.status}
                             </div>
                             <div className="bg-slate-200 text-slate-600 px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest">
-                                ID: SV-2024-089
+                                ID: {project?._id?.substring(0, 10).toUpperCase()}
                             </div>
                         </div>
                     </div>
@@ -348,27 +345,21 @@ const StudentMyProjectDetail = () => {
                             <h3 className="text-[20px] font-black text-[#0F172A] mb-6">Group Members</h3>
                             
                             <div className="space-y-6">
-                                <div className="flex items-center gap-4">
-                                    <img src="https://ui-avatars.com/api/?name=Mohamed+Farah&background=cbd5e1&color=0f172a" alt="Avatar" className="w-12 h-12 rounded-xl object-cover shadow-sm bg-white" />
-                                    <div>
-                                        <div className="text-[13px] font-black text-[#0F172A]">Mohamed Farah</div>
-                                        <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">PROJECT LEAD</div>
+                                {project?.members?.map((member, mIdx) => (
+                                    <div key={member._id} className="flex items-center gap-4">
+                                        <img 
+                                            src={member.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=cbd5e1&color=0f172a`} 
+                                            alt={member.name} 
+                                            className="w-12 h-12 rounded-xl object-cover shadow-sm bg-white" 
+                                        />
+                                        <div>
+                                            <div className="text-[13px] font-black text-[#0F172A]">{member.name}</div>
+                                            <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
+                                                {mIdx === 0 ? 'PROJECT LEAD' : 'COLABORATOR'}
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <img src="https://ui-avatars.com/api/?name=Hibaaq+Hassan&background=cbd5e1&color=0f172a" alt="Avatar" className="w-12 h-12 rounded-xl object-cover shadow-sm bg-white" />
-                                    <div>
-                                        <div className="text-[13px] font-black text-[#0F172A]">Hibaaq Hassan</div>
-                                        <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">FRONTEND RESEARCH</div>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <img src="https://ui-avatars.com/api/?name=Ismail+Warsame&background=0f172a&color=fff" alt="Avatar" className="w-12 h-12 rounded-xl object-cover shadow-sm bg-black" />
-                                    <div>
-                                        <div className="text-[13px] font-black text-[#0F172A]">Ismail Warsame</div>
-                                        <div className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">ML SYSTEMS ENGINEER</div>
-                                    </div>
-                                </div>
+                                ))}
                             </div>
                         </div>
 
@@ -379,16 +370,18 @@ const StudentMyProjectDetail = () => {
                             <div className="space-y-4 mb-6 relative z-10">
                                 <div className="flex justify-between items-baseline">
                                     <div className="text-[10px] font-black uppercase tracking-widest text-[#93C5FD]">UNIQUENESS</div>
-                                    <div className="text-[24px] font-black">98.2%</div>
+                                    <div className="text-[24px] font-black">{100 - (project?.similarity || 0)}%</div>
                                 </div>
                                 <div className="flex justify-between items-baseline pt-2 border-t border-blue-500/50">
-                                    <div className="text-[10px] font-black uppercase tracking-widest text-[#93C5FD]">LOGIC DEPTH</div>
-                                    <div className="text-[20px] font-black">High</div>
+                                    <div className="text-[10px] font-black uppercase tracking-widest text-[#93C5FD]">SIMILARITY</div>
+                                    <div className="text-[20px] font-black">{project?.similarityLevel || 'Low'}</div>
                                 </div>
                             </div>
 
                             <p className="text-[13px] font-medium leading-relaxed text-blue-100 relative z-10">
-                                The analysis confirms zero plagiarism and exceptional implementation of modular patterns.
+                                {project?.similarity > 50 
+                                    ? "Critical: Significant similarity detected. Please review citations." 
+                                    : "The analysis confirms good implementation and technical originality."}
                             </p>
                         </div>
 
@@ -398,16 +391,16 @@ const StudentMyProjectDetail = () => {
                             
                             <div className="space-y-4 text-[13px]">
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500 font-medium">Course Code</span>
-                                    <span className="font-black text-[#0F172A]">CS-402</span>
+                                    <span className="text-slate-500 font-medium">Class Code</span>
+                                    <span className="font-black text-[#0F172A]">{project?.classCode}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500 font-medium">Supervisor</span>
-                                    <span className="font-black text-[#0F172A]">Dr. A. Miller</span>
+                                    <span className="text-slate-500 font-medium">Assignment #</span>
+                                    <span className="font-black text-[#0F172A]">{project?.assignmentNumber}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500 font-medium">Department</span>
-                                    <span className="font-black text-[#0F172A]">Computer Science</span>
+                                    <span className="text-slate-500 font-medium">Type</span>
+                                    <span className="font-black text-[#0F172A] uppercase">{project?.type}</span>
                                 </div>
                             </div>
                         </div>
@@ -415,7 +408,8 @@ const StudentMyProjectDetail = () => {
                     </div>
                 </div>
 
-            </main>
+                </main>
+            )}
 
             {/* ScholarVerify Footer */}
             <footer className="mt-20 py-12 bg-[#1B2533] text-white text-center flex flex-col md:flex-row items-center justify-between px-10 max-w-[1536px] mx-auto w-full">

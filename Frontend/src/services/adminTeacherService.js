@@ -73,6 +73,14 @@ const assignClasses = async (id, classCodes) => {
     return response.data;
 };
 
+const toggleAdmin = async (id) => {
+    const token = localStorage.getItem('token');
+    const response = await axios.patch(`${API_URL}/${id}/toggle-admin`, {}, {
+        headers: { Authorization: `Bearer ${token}` }
+    });
+    return response.data;
+};
+
 const adminTeacherService = {
     getTeachers,
     getTeacher,
@@ -81,7 +89,8 @@ const adminTeacherService = {
     deleteTeacher,
     generatePasscode,
     uploadProfileImage,
-    assignClasses
+    assignClasses,
+    toggleAdmin
 };
 
 export default adminTeacherService;

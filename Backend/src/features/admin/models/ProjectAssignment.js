@@ -36,6 +36,14 @@ const projectAssignmentSchema = new mongoose.Schema({
         type: String,
         enum: ['Low', 'Med', 'High'],
         default: 'Low'
+    },
+    documentUrl: {
+        type: String,
+        default: null
+    },
+    originalFileName: {
+        type: String,
+        default: null
     }
 }, {
     timestamps: true
